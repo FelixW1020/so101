@@ -7,3 +7,4 @@ data/
 models/
 outputs/
 *.pem
+results/camera_snapshots/
