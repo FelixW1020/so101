@@ -3,7 +3,7 @@ REPO_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 source "$REPO_DIR/config.sh"
 
 export TASK="Pick up the block and put it in the bin."
-export DATASET_NAME="block_to_bin"
+export DATASET_NAME="${DATASET_NAME:-block_to_bin}"   # DATASET_NAME=practice ./record.sh 3  -> separate practice set
 export DATASET_DIR="$REPO_DIR/data/$DATASET_NAME"
 export MODELS_DIR="$REPO_DIR/models"
 export EVAL_DIR="$REPO_DIR/data/eval"
