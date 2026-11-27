@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large or machine-specific: datasets go to the Hugging Face Hub, models to the Hub or AWS
+data/
+models/
+outputs/
+*.pem
