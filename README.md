@@ -33,7 +33,7 @@ Same camera position for recording and testing; if the camera moves, the models 
 
 ```
 cd projects/block_to_bin
-./record.sh 50                 # teleop 50 demos (runs the health check first)
+./record.sh 55                 # teleop 55 demos (last 5 held out; runs the health check first)
 $PY check_data.py              # flags bad demos
 ../../aws/push.sh ubuntu@<ip>  # one GPU instance per data size, see aws/README.md
 #   on each instance:  ~/so101/projects/block_to_bin/train.sh 10   (or 25, 50)

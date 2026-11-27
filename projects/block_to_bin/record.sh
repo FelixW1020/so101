@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Record teleop demos with the leader arm. Running it again adds more episodes.
 #
-#   ./record.sh        # 50 episodes
+#   ./record.sh        # 55 episodes (0-49 train, 50-54 held out for validation)
 #   ./record.sh 10     # 10 more
 #
 # Keys while recording:  -> end the episode early (it is kept)
@@ -9,7 +9,7 @@
 #                        Esc stop and save
 set -euo pipefail
 source "$(dirname "$0")/task.sh"
-N="${1:-50}"
+N="${1:-55}"
 
 "$PY" -m so101_core.health --reads 100 || {
   echo "Fix the arms before recording (see the health check above)."; exit 1; }
