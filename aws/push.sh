@@ -27,7 +27,7 @@ if ! command -v ffmpeg >/dev/null; then
 fi
 command -v uv >/dev/null || curl -LsSf https://astral.sh/uv/install.sh | sh
 export PATH="$HOME/.local/bin:$PATH"
-cd ~/lerobot && uv sync --locked
+cd ~/lerobot && uv sync --locked --extra dataset --extra training --extra transformers-dep
 .venv/bin/python -c "import torch; assert torch.cuda.is_available(), 'no GPU visible'; print('GPU:', torch.cuda.get_device_name(0))"
 EOF
 
