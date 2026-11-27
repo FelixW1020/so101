@@ -76,11 +76,10 @@ def park(bus: SerialMotorsBus, hold: bool) -> None:
             if hi - lo < 4000:  # joints with end stops (wrist_roll turns fully, leave it)
                 target[j] = min(hi - STOP_MARGIN, max(lo + STOP_MARGIN, target[j]))
 
-    # Wrist roll and other full-turn joints: take the short way round, not the long way.
+    # Goals must stay within one turn (0..4095): the motors can't cross the 0/4095 point, so a
+    # "short way round" goal would land outside that range and end up somewhere wrong.
     for j in JOINTS:
-        d = target[j] - start[j]
-        if abs(d) > 2048:
-            target[j] -= 4096 if d > 0 else -4096
+        target[j] = min(4095, max(0, target[j]))
 
     # Hold exactly where we are before switching torque on, so nothing jumps.
     bus.sync_write("Goal_Position", start, normalize=False, num_retry=3)
