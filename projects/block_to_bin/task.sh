@@ -9,7 +9,7 @@ export MODELS_DIR="$REPO_DIR/models"
 export EVAL_DIR="$REPO_DIR/data/eval"
 
 export EPISODE_TIME_S=20      # max length of one demo
-export RESET_TIME_S=10        # time to put the block back on its tape mark
+export RESET_TIME_S=20        # time to put the cube back; press -> to skip ahead when ready
 export EVAL_EPISODE_TIME_S=25 # policies are slower than you; give them a bit longer
 export EVAL_RESET_TIME_S=15
 export EVAL_TRIALS=15         # trials per model
