@@ -31,22 +31,37 @@ Uses the LeRobot install at `~/lerobot` (its `.venv`), so nothing is installed t
 |---:|---:|---:|---|
 | 10 | 6/15 (40%) | 20%-64% | missed grasp (9) |
 | 25 | 6/15 (40%) | 20%-64% | missed grasp (8), other (1) |
-| 50 | 14/15 (93%) | 70%-99% | missed grasp (1) |
+| 50 | **19/20 (95%)** | 76%-99% | missed grasp (1) |
 
 - Every failure, at every data size, was the grasp. Carrying the block and dropping it in the bin
   never failed. More demos mostly buy a more precise approach to the block.
 - 25 demos did no better than 10; the jump came between 25 and 50. With 15 trials per point the
   intervals are wide, so read this as "somewhere past 25 demos the grasp becomes reliable", not
   as an exact threshold.
-- 50 demos all started with the block in roughly the same spot, and a block placed well off that
-  spot was missed: the model learned "reach here", not "find the block". Next: demos with the
-  block at varied spots, tested on spots never seen in training.
+- **Where the block sits matters most.** The 50-demo model was tested in two sessions (24 trials,
+  plus one deliberately off-mark trial). Splitting the trials by how the block was placed:
+
+  | block placement | 50-demo success |
+  |---|---:|
+  | square on its mark (same spot as the demos) | **19/20 (95%)** |
+  | a few cm off the mark, or twisted 15-25 deg | **0/5** |
+
+  On its mark the model is extremely reliable (one miss in 20); with the block shifted or twisted
+  it missed every time (Fisher exact test p = 0.0001). The table and chart above count on-mark trials only;
+  counting every trial, the 50-demo model scored 19/25 (76%). Start frames of the second
+  session, labelled pass/fail: [results/block_placement_50ep.jpg](results/block_placement_50ep.jpg).
+- Why: all 50 demos started with the block in roughly the same spot and orientation, so the
+  model learned "reach here and close", not "find the block and line up with it". The fix is data,
+  not more of the same demos: record demos with the block at varied spots and angles, and test
+  on spots never seen in training.
+- Caveat: placement was audited for the 50-demo trials only. The 10- and 25-demo numbers assume
+  the block was on its mark; some of their misses may also be placement.
 - Training: LeRobot ACT (ResNet-18 backbone, 100-step action chunks), front + wrist camera +
   joint positions, 30,000 steps at batch 8 for every data size, 70-90 min each on one A100.
 
 **Image augmentation made it worse.** The same 50 demos trained with random image shift, tilt and
-colour changes (`VARIANT=aug ./train.sh 50`) scored **4/8 (50%, 22%-78%)** against 14/15 for the
-plain model (Fisher exact test p = 0.03); every failure was a missed grasp. With fixed cameras,
+colour changes (`VARIANT=aug ./train.sh 50`) scored **4/8 (50%, 22%-78%)** on its mark against 19/20 for
+the plain model (Fisher exact test p = 0.015); every failure was a missed grasp. With fixed cameras,
 where the block sits in the image is exactly what the policy needs; shifting the image teaches it
 not to trust that. Colour-only augmentation, or more varied demos, is the better route to
 robustness here.

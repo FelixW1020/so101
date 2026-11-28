@@ -1,0 +1,10 @@
+02:00 vjepa2 50 done
+02:55 copying
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+02:56 MISSING act_50_augep
+02:56 MISSING act_50_augep.log
+02:56 NOT deleting: something is missing (see above)
+02:56 DELETED so101-train (after manual verification; the earlier MISSING lines were a naming bug in the check)
