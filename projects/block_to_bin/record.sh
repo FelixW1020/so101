@@ -30,6 +30,7 @@ trap 'true' INT   # Ctrl+C stops LeRobot, not this script, so the arm parks inst
   --dataset.num_episodes="$N" \
   --dataset.episode_time_s="$EPISODE_TIME_S" \
   --dataset.reset_time_s="$RESET_TIME_S" \
+  --dataset.rgb_encoder.vcodec=h264 \
   --dataset.push_to_hub=false \
   --display_data=true \
   --resume="$RESUME"

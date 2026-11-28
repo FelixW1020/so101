@@ -12,7 +12,7 @@ export EPISODE_TIME_S=20      # max length of one demo
 export RESET_TIME_S=20        # time to put the cube back; press -> to skip ahead when ready
 export EVAL_EPISODE_TIME_S=25 # policies are slower than you; give them a bit longer
 export EVAL_RESET_TIME_S=15
-export EVAL_TRIALS=15         # trials per model
+export EVAL_TRIALS="${EVAL_TRIALS:-15}"         # trials per model
 
 # Training: the same budget for every data size, so only the data changes.
 export TRAIN_STEPS=30000

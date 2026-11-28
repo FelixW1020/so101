@@ -1,0 +1,36 @@
+Pseudo-terminal will not be allocated because stdin is not a terminal.
+Sat Nov 28 08:56:34 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 570.195.03             Driver Version: 570.195.03     CUDA Version: 12.8     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA A100 80GB PCIe          On  |   00000000:00:07.0 Off |                    0 |
+| N/A   43C    P0             47W /  300W |       0MiB /  81920MiB |      0%      Default |
+|                                         |                        |             Disabled |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+
+torch 2.11.0+cu128 lerobot 0.6.2
+
+== so101/models/act_10ep.log
+Training: 100%|██████████| 30000/30000 [1:10:42<00:00,  7.07step/s]
+INFO 2026-11-28 03:42:10 t_train.py:1117 End of training
+== so101/models/act_25ep.log
+Training: 100%|██████████| 30000/30000 [1:19:38<00:00,  6.28step/s]
+INFO 2026-11-28 05:02:00 t_train.py:1117 End of training
+== so101/models/act_50ep_aug.log
+Training: 100%|██████████| 30000/30000 [1:16:14<00:00,  6.56step/s]
+INFO 2026-11-28 08:26:07 t_train.py:1117 End of training
+== so101/models/act_50ep.log
+Training: 100%|██████████| 30000/30000 [1:28:41<00:00,  5.64step/s]
+INFO 2026-11-28 06:30:52 t_train.py:1117 End of training

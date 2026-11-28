@@ -6,6 +6,8 @@ so the arm doesn't drop), and on its own:
     python -m so101_core.park              # move to rest, then torque off
     python -m so101_core.park --hold       # move to rest and keep holding
     python -m so101_core.park --save       # record the CURRENT pose as the rest pose
+    python -m so101_core.park --pose start --hold   # go to the demos' typical start pose and hold
+                                                    #   (configs/start_pose.json; used by eval.sh)
                                            #   (put the arm there by hand first, motors off)
 
 The rest pose is stored in raw motor units in configs/rest_pose.json.
@@ -59,12 +61,12 @@ def save(bus: SerialMotorsBus) -> None:
         print(f"  {j:14s} {v}")
 
 
-def park(bus: SerialMotorsBus, hold: bool) -> None:
-    if not REST_FILE.exists():
-        print(f"No rest pose saved yet ({REST_FILE}). Releasing in place.")
+def park(bus: SerialMotorsBus, hold: bool, pose_file: Path = REST_FILE) -> None:
+    if not pose_file.exists():
+        print(f"No pose saved yet ({pose_file}). Releasing in place.")
         bus.disable_torque(num_retry=3)
         return
-    target = {j: int(v) for j, v in json.loads(REST_FILE.read_text()).items()}
+    target = {j: int(v) for j, v in json.loads(pose_file.read_text()).items()}
     start = read_pose(bus)
 
     # Never drive a joint into its end stop: a motor pushing against a hard stop strains and
@@ -87,7 +89,7 @@ def park(bus: SerialMotorsBus, hold: bool) -> None:
 
     biggest = max(abs(target[j] - start[j]) for j in JOINTS)
     duration = max(MIN_TIME, biggest / SPEED)
-    print(f"Parking: moving to rest over {duration:.1f}s")
+    print(f"Moving to the {pose_file.stem} over {duration:.1f}s")
     steps = int(duration * RATE)
     t0 = time.perf_counter()
     for k in range(1, steps + 1):
@@ -112,6 +114,7 @@ def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--save", action="store_true", help="save the current pose as the rest pose")
     p.add_argument("--hold", action="store_true", help="keep the motors on after reaching rest")
+    p.add_argument("--pose", default="rest", help="which configs/<pose>_pose.json to go to (rest, start)")
     p.add_argument("--port", default=os.environ.get("FOLLOWER_PORT"))
     args = p.parse_args()
     if not args.port:
@@ -124,7 +127,7 @@ def main() -> None:
         if args.save:
             save(bus)
         else:
-            park(bus, hold=args.hold)
+            park(bus, hold=args.hold, pose_file=REST_FILE.parent / f"{args.pose}_pose.json")
     except KeyboardInterrupt:
         print("\nParking interrupted: the arm is HOLDING where it is. Run park again, "
               "or unplug the 12 V supply to release it.")

@@ -27,6 +27,10 @@ def wilson(k: int, n: int, z: float = 1.96) -> tuple[float, float]:
 
 def main() -> None:
     df = pd.read_csv(RESULTS / "trials.csv")
+    # The scaling chart: plain models only (act_10ep, act_25ep, act_50ep; variants like
+    # act_50ep_aug are compared separately), and only trials with the block on its mark.
+    df = df[df["model"] == "act_" + df["train_episodes"].astype(str) + "ep"]
+    df = df[~df["failure_reason"].fillna("").str.contains("off the mark")]
     rows = []
     for n_eps, g in sorted(df.groupby("train_episodes")):
         k, n = int(g["success"].sum()), len(g)

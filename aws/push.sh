@@ -16,7 +16,7 @@ echo "== copying lerobot source (no .venv, no .git)"
   "$HOME/lerobot/" "$HOST:lerobot/"
 
 echo "== copying this repo and the dataset"
-"${RSYNC[@]}" --exclude models --exclude 'data/eval' --exclude '__pycache__' \
+"${RSYNC[@]}" --exclude models --exclude 'data/eval' --exclude 'data/*backup*' --exclude 'data/*_av1_*' --exclude 'data/*/review' --exclude 'cache_*.npy' --exclude '__pycache__' \
   "$HOME/so101/" "$HOST:so101/"
 
 echo "== installing on the instance (first time takes ~5 min)"

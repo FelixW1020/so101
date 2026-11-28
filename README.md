@@ -5,8 +5,10 @@ Projects for an SO-101 arm pair (follower + leader) built on [LeRobot](https://g
 | Folder | What it is |
 |---|---|
 | `config.sh` | Ports, arm IDs, camera, speed limit. The only place they're set. |
-| `so101_core/` | Shared code. `health.py` = read-only motor check (IDs, voltage, errors, dropouts). |
+| `so101_core/` | Shared code. `health.py` = read-only motor check (IDs, voltage, errors, dropouts); `park.py` = move to the rest or start pose. |
 | `projects/block_to_bin/` | **How much data does a task need?** ACT trained on 10 / 25 / 50 demos, tested on the real arm. |
+| `projects/video_action/` | **Can a model read actions off video?** An inverse dynamics model with 3 image encoders × 3 data sizes. |
+| `tools/` | Camera view and alignment, cable flex test, episode review. |
 | `projects/write_name/` | Next: the arm writes a name with a pen (coded kinematics, no training). |
 | `aws/` | Train on AWS GPUs: push code + data, train, pull the model back. |
 | `results/` | Trial scores, the scaling chart, the results table. |
@@ -18,6 +20,59 @@ Uses the LeRobot install at `~/lerobot` (its `.venv`), so nothing is installed t
 - Follower: Feetech STS3215 12 V servos, **12 V** supply.
 - Leader: 5 V servos, **5 V** supply. Never swap the supplies; 12 V damages the leader.
 - Camera: Innomaker U20CAM (USB, index 0), fixed above and in front of the arm, angled down.
+
+## Results (28 Nov 2026)
+
+### Block to bin: success on the real arm vs. number of demos
+
+![scaling](results/scaling.png)
+
+| demos | success (block on its mark) | 95% interval | failures |
+|---:|---:|---:|---|
+| 10 | 6/15 (40%) | 20%-64% | missed grasp (9) |
+| 25 | *testing* | | |
+| 50 | 14/15 (93%) | 70%-99% | missed grasp (1) |
+
+- Every failure, at every data size, was the grasp. Carrying the block and dropping it in the bin
+  never failed. More demos mostly buy a more precise approach to the block.
+- 50 demos all started with the block in roughly the same spot, and a block placed well off that
+  spot was missed: the model learned "reach here", not "find the block". Next: demos with the
+  block at varied spots, tested on spots never seen in training.
+- Training: LeRobot ACT (ResNet-18 backbone, 100-step action chunks), front + wrist camera +
+  joint positions, 30,000 steps at batch 8 for every data size, 70-90 min each on one A100.
+  An augmented variant (random shift / tilt / colour, `VARIANT=aug ./train.sh 50`) is trained
+  and waiting to be tested.
+
+### Video to action: which image encoder learns actions from video best?
+
+![video_action](results/video_action.png)
+
+Validation error (lower is better) of an inverse dynamics model that sees two frames 0.5 s apart
+and predicts the joint actions in between. Held-out demos 50-54. "Don't move" scores 7.38.
+
+| encoder | 10 demos | 25 demos | 50 demos |
+|---|---:|---:|---:|
+| from scratch | 8.32 | **5.03** | **3.97** |
+| ImageNet-pretrained | 8.83 | 5.74 | 4.46 |
+| V-JEPA 2 (video-pretrained, frozen) | **8.07** | 6.07 | 4.98 |
+
+- With 10 demos nothing beats "don't move"; the video-pretrained encoder comes closest.
+- From 25 demos on, the encoder trained from scratch wins, and the gap grows. A frozen video model
+  can't adapt to this camera and arm; one trained from scratch learns exactly what matters here.
+- Next: fine-tune V-JEPA 2 instead of freezing it, to keep its prior and still adapt.
+
+### Lessons from testing on the real arm
+
+- **Start pose matters.** Trials first started from the folded rest pose, whose wrist is rolled
+  ~140 deg from where every demo began. The policy had never seen that and failed every time,
+  pushing the wrist into its stop until the motor reached 60 C. `eval.sh` now moves to the demos'
+  median start pose (`configs/start_pose.json`) first; the same model then succeeded.
+- **The camera must not move.** A bump of ~60 px broke the 10-demo model.
+  `tools/align_camera.py` overlays the live view on a training frame to put it back (< 8 px).
+- **Intermittent cables.** A loose motor 2 -> 3 cable passed every check at rest and dropped
+  motors 3-6 mid-trial. `tools/flex_test.py` reads continuously while you move the arm by hand.
+- **Video encoding on macOS.** LeRobot's default AV1 encoder crashed while saving episodes;
+  recording and eval use `--dataset.rgb_encoder.vcodec=h264`.
 
 ## Health check (run it before anything else)
 
@@ -35,10 +90,11 @@ Same camera position for recording and testing; if the camera moves, the models 
 cd projects/block_to_bin
 ./record.sh 55                 # teleop 55 demos (last 5 held out; runs the health check first)
 $PY check_data.py              # flags bad demos
-../../aws/push.sh ubuntu@<ip>  # one GPU instance per data size, see aws/README.md
-#   on each instance:  ~/so101/projects/block_to_bin/train.sh 10   (or 25, 50)
+../../aws/push.sh <host>        # copy code + data to a GPU machine, see aws/README.md
+#   on it:  ~/so101/projects/block_to_bin/train.sh 10   (or 25, 50; VARIANT=aug for augmentation)
 ../../aws/pull.sh ubuntu@<ip> 10
-./eval.sh 10                   # 15 trials on the arm, then score each one
+source ../../config.sh && $PY ../../tools/align_camera.py   # camera back where it was
+./eval.sh 10                   # 15 trials from the demo start pose, then score each one
 uv run --no-project --with matplotlib --with pandas python plot.py
 ```
 

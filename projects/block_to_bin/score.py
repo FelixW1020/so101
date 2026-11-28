@@ -28,7 +28,7 @@ RESULTS = Path(__file__).resolve().parents[2] / "results" / "trials.csv"
 
 def main() -> None:
     n_eps = int(sys.argv[1])
-    model = f"act_{n_eps}ep"
+    model = sys.argv[2] if len(sys.argv) > 2 else f"act_{n_eps}ep"
     RESULTS.parent.mkdir(exist_ok=True)
     new_file = not RESULTS.exists()
     done = 0
