@@ -35,6 +35,7 @@ STOP_MARGIN = 60  # raw units (~5 deg): aim this far inside each end stop, never
 SPEED = 400  # raw units per second (4096 = one full turn, so ~35 deg/s): slow and gentle
 MIN_TIME = 1.5  # seconds, even for small moves
 RATE = 50  # goal updates per second
+ARRIVE_TOLERANCE = 120  # raw units (~10 deg): further off than this after a move means a joint stalled
 
 
 def connect(port: str) -> SerialMotorsBus:
@@ -102,6 +103,27 @@ def park(bus: SerialMotorsBus, hold: bool, pose_file: Path = REST_FILE) -> None:
             pass
         time.sleep(max(0.0, t0 + k / RATE - time.perf_counter()))
     time.sleep(0.5)  # let it settle
+
+    # Check it actually got there. A joint that stalled (overload protection, a cable caught on
+    # the wrist) would otherwise start a test from the wrong pose without anyone noticing.
+    for _ in range(4):
+        try:
+            now = read_pose(bus)
+        except Exception:  # noqa: BLE001
+            time.sleep(0.5)
+            continue
+        off = {j: now[j] - target[j] for j in JOINTS if abs(now[j] - target[j]) > ARRIVE_TOLERANCE}
+        if not off:
+            break
+        time.sleep(0.5)
+    else:
+        bus.disable_torque(num_retry=3)
+        print("ERROR: the arm did not reach the " + pose_file.stem + " pose:")
+        for j, d in off.items():
+            print(f"  {j:14s} off by {d:+d} raw ({d * 360 / 4096:+.0f} deg)")
+        print("Motors released. Check nothing is blocking that joint (cables round the wrist), "
+              "unplug the 12 V supply for a minute, run the health check, then try again.")
+        sys.exit(1)
 
     if hold:
         print("At rest, holding.")

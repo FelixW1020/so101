@@ -31,24 +31,26 @@ Uses the LeRobot install at `~/lerobot` (its `.venv`), so nothing is installed t
 |---:|---:|---:|---|
 | 10 | 6/15 (40%) | 20%-64% | missed grasp (9) |
 | 25 | 6/15 (40%) | 20%-64% | missed grasp (8), other (1) |
-| 50 | **19/20 (95%)** | 76%-99% | missed grasp (1) |
+| 50 | **24/25 (96%)** | 80%-99% | missed grasp (1) |
 
 - Every failure, at every data size, was the grasp. Carrying the block and dropping it in the bin
   never failed. More demos mostly buy a more precise approach to the block.
 - 25 demos did no better than 10; the jump came between 25 and 50. With 15 trials per point the
   intervals are wide, so read this as "somewhere past 25 demos the grasp becomes reliable", not
   as an exact threshold.
-- **Where the block sits matters most.** The 50-demo model was tested in two sessions (24 trials,
-  plus one deliberately off-mark trial). Splitting the trials by how the block was placed:
+- **Where the block sits matters most.** The 50-demo model was tested in three sessions (29 scored trials,
+  one of them deliberately off-mark). Splitting the trials by how the block was placed:
 
   | block placement | 50-demo success |
   |---|---:|
-  | square on its mark (same spot as the demos) | **19/20 (95%)** |
+  | square on its mark (same spot as the demos) | **24/25 (96%)** |
   | a few cm off the mark, or twisted 15-25 deg | **0/5** |
 
-  On its mark the model is extremely reliable (one miss in 20); with the block shifted or twisted
-  it missed every time (Fisher exact test p = 0.0001). The table and chart above count on-mark trials only;
-  counting every trial, the 50-demo model scored 19/25 (76%). Start frames of the second
+  On its mark the model is extremely reliable (one miss in 25, and a 5-for-5 confirmation run);
+  with the block shifted or twisted it missed every time (Fisher exact test p < 0.0001). The table
+  and chart above count on-mark trials only; counting every scored trial, the 50-demo model
+  scored 24/30 (80%). One further trial (25) was not counted: the wrist motor was stalled before it
+  started (see Lessons). Start frames of the second
   session, labelled pass/fail: [results/block_placement_50ep.jpg](results/block_placement_50ep.jpg).
 - Why: all 50 demos started with the block in roughly the same spot and orientation, so the
   model learned "reach here and close", not "find the block and line up with it". The fix is data,
@@ -60,11 +62,27 @@ Uses the LeRobot install at `~/lerobot` (its `.venv`), so nothing is installed t
   joint positions, 30,000 steps at batch 8 for every data size, 70-90 min each on one A100.
 
 **Image augmentation made it worse.** The same 50 demos trained with random image shift, tilt and
-colour changes (`VARIANT=aug ./train.sh 50`) scored **4/8 (50%, 22%-78%)** on its mark against 19/20 for
-the plain model (Fisher exact test p = 0.015); every failure was a missed grasp. With fixed cameras,
+colour changes (`VARIANT=aug ./train.sh 50`) scored **4/8 (50%, 22%-78%)** on its mark against 24/25 for
+the plain model (Fisher exact test p = 0.008); every failure was a missed grasp. With fixed cameras,
 where the block sits in the image is exactly what the policy needs; shifting the image teaches it
 not to trust that. Colour-only augmentation, or more varied demos, is the better route to
 robustness here.
+
+### Videos of the 50-demo model on the real arm
+
+Overhead camera (left) and wrist camera (right), exactly what the policy sees; fully autonomous,
+no teleoperation. Labelled with trial number and score.
+
+| trial | result | video |
+|---:|---|---|
+| 16 | pass | [act_50ep_trial16.mp4](results/videos/act_50ep_trial16.mp4) |
+| 26 | pass | [act_50ep_trial26.mp4](results/videos/act_50ep_trial26.mp4) |
+| 27 | pass | [act_50ep_trial27.mp4](results/videos/act_50ep_trial27.mp4) |
+| 28 | pass | [act_50ep_trial28.mp4](results/videos/act_50ep_trial28.mp4) |
+| 29 | pass | [act_50ep_trial29.mp4](results/videos/act_50ep_trial29.mp4) |
+| 30 | pass | [act_50ep_trial30.mp4](results/videos/act_50ep_trial30.mp4) |
+
+Make more with `tools/export_trials.py <model> <trials>` (e.g. `act_50ep 20,21` for misses).
 
 ### Video to action: which image encoder learns actions from video best?
 
@@ -94,6 +112,13 @@ and predicts the joint actions in between. Held-out demos 50-54. "Don't move" sc
   `tools/align_camera.py` overlays the live view on a training frame to put it back (< 8 px).
 - **Intermittent cables.** A loose motor 2 -> 3 cable passed every check at rest and dropped
   motors 3-6 mid-trial. `tools/flex_test.py` reads continuously while you move the arm by hand.
+- **The wrist cable can wind up.** The gripper motor's cable crosses the wrist-roll joint. The old
+  rest pose twisted the wrist ~190 deg every park; eventually the cable wrapped, pulled the wrist
+  back against the motor (overcurrent trip, then the gripper swung to ~110 deg off) and finally
+  came out of its socket. Fixes: rest pose now shares the start pose's wrist angle, so parking
+  never twists it; `park.py` checks every joint actually arrived and refuses to start a trial if
+  not; `tools/motor_test.py` and `tools/watch_wrist.py` diagnose it (a full-strength stall at a
+  fixed angle with max load means something is pulling, not a dead motor).
 - **Video encoding on macOS.** LeRobot's default AV1 encoder crashed while saving episodes;
   recording and eval use `--dataset.rgb_encoder.vcodec=h264`.
 

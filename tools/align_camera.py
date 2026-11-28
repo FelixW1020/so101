@@ -15,7 +15,7 @@ from pathlib import Path
 import cv2
 import numpy as np
 
-REF = Path(__file__).resolve().parents[1] / "results" / "camera_reference_front.jpg"
+REF = Path(os.environ.get("CAM_REF") or Path(__file__).resolve().parents[1] / "results" / "camera_reference_front.jpg")
 ROT = {90: cv2.ROTATE_90_CLOCKWISE, -90: cv2.ROTATE_90_COUNTERCLOCKWISE, 180: cv2.ROTATE_180}
 
 

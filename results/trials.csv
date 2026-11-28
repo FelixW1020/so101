@@ -62,3 +62,9 @@ time,model,train_episodes,trial,success,failure_reason
 2026-11-28T12:06:40,act_50ep,50,22,1,
 2026-11-28T12:06:40,act_50ep,50,23,0,missed grasp (block off the mark: shifted or twisted)
 2026-11-28T12:06:40,act_50ep,50,24,0,missed grasp (block off the mark: shifted or twisted)
+2026-11-28T12:11:55,act_50ep,50,25,0,not counted: wrist_roll stalled before the trial started (hardware)
+2026-11-28T13:17:19,act_50ep,50,26,1,
+2026-11-28T13:17:24,act_50ep,50,27,1,
+2026-11-28T13:17:25,act_50ep,50,28,1,
+2026-11-28T13:17:26,act_50ep,50,29,1,
+2026-11-28T13:17:27,act_50ep,50,30,1,
