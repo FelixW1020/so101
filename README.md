@@ -23,6 +23,14 @@ Uses the LeRobot install at `~/lerobot` (its `.venv`), so nothing is installed t
 
 ## Results (28 Nov 2026)
 
+**The 50-demo policy running fully autonomously** (overhead camera left, wrist camera right; click
+for the full video):
+
+[![trial 27](results/videos/act_50ep_trial27.gif)](results/videos/act_50ep_trial27.mp4)
+[![trial 16](results/videos/act_50ep_trial16.gif)](results/videos/act_50ep_trial16.mp4)
+
+More clips: [Videos of the 50-demo model](#videos-of-the-50-demo-model-on-the-real-arm).
+
 ### Block to bin: success on the real arm vs. number of demos
 
 ![scaling](results/scaling.png)
