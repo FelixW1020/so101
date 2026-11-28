@@ -30,18 +30,26 @@ Uses the LeRobot install at `~/lerobot` (its `.venv`), so nothing is installed t
 | demos | success (block on its mark) | 95% interval | failures |
 |---:|---:|---:|---|
 | 10 | 6/15 (40%) | 20%-64% | missed grasp (9) |
-| 25 | *testing* | | |
+| 25 | 6/15 (40%) | 20%-64% | missed grasp (8), other (1) |
 | 50 | 14/15 (93%) | 70%-99% | missed grasp (1) |
 
 - Every failure, at every data size, was the grasp. Carrying the block and dropping it in the bin
   never failed. More demos mostly buy a more precise approach to the block.
+- 25 demos did no better than 10; the jump came between 25 and 50. With 15 trials per point the
+  intervals are wide, so read this as "somewhere past 25 demos the grasp becomes reliable", not
+  as an exact threshold.
 - 50 demos all started with the block in roughly the same spot, and a block placed well off that
   spot was missed: the model learned "reach here", not "find the block". Next: demos with the
   block at varied spots, tested on spots never seen in training.
 - Training: LeRobot ACT (ResNet-18 backbone, 100-step action chunks), front + wrist camera +
   joint positions, 30,000 steps at batch 8 for every data size, 70-90 min each on one A100.
-  An augmented variant (random shift / tilt / colour, `VARIANT=aug ./train.sh 50`) is trained
-  and waiting to be tested.
+
+**Image augmentation made it worse.** The same 50 demos trained with random image shift, tilt and
+colour changes (`VARIANT=aug ./train.sh 50`) scored **4/8 (50%, 22%-78%)** against 14/15 for the
+plain model (Fisher exact test p = 0.03); every failure was a missed grasp. With fixed cameras,
+where the block sits in the image is exactly what the policy needs; shifting the image teaches it
+not to trust that. Colour-only augmentation, or more varied demos, is the better route to
+robustness here.
 
 ### Video to action: which image encoder learns actions from video best?
 
