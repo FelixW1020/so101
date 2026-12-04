@@ -8,6 +8,7 @@ two camera frames per sample via `delta_timestamps`, plus the full action sequen
 
 from __future__ import annotations
 
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -93,15 +94,29 @@ def build_frame_cache(ds: LeRobotDataset, camera: str) -> Path:
     return out
 
 
+ROBUST = Path(__file__).resolve().parents[1] / "idm_robustness"  # the robustness study's code
+if str(ROBUST) not in sys.path:
+    sys.path.append(str(ROBUST))  # appended, so this folder's own modules always win
+
+
 class IDMDataset(Dataset):
     """Training examples for the inverse dynamics model, read from a decoded-frame cache.
 
     Keeps only samples whose future frame is inside the same episode: near the end of an
     episode the "future" frame doesn't exist, and we'd rather drop those than pad them.
+
+    train=True applies cfg.train_corrupt to the future frame half the time (the robustness study's
+    training arms): "synthetic" = blur / low-res / JPEG / noise at a random level, "predicted" = the
+    frame the cross-fitted predictor made (idm_robustness/predictor.py). The current frame is never
+    touched: on a robot it comes from the camera.
+
+    features=Path reads a frozen encoder's output (idm_robustness/cache_features.py) instead of images.
     """
 
-    def __init__(self, cfg: Config, episodes: list[int]):
+    def __init__(self, cfg: Config, episodes: list[int], train: bool = False, features: Path | None = None):
         self.cfg = cfg
+        self.corrupt = cfg.train_corrupt if train else "clean"
+        self.features = features
         self.ds = make_lerobot_dataset(cfg, episodes)
         hf = self.ds.hf_dataset
         self.index = np.asarray(hf["index"])
@@ -114,6 +129,17 @@ class IDMDataset(Dataset):
         self.valid = [i for i in range(len(ep_idx)) if frame_idx[i] + cfg.horizon < lengths[ep_idx[i]]]
         self.cache_path = build_frame_cache(self.ds, cfg.camera)
         self._cache = None  # opened lazily, once per DataLoader worker
+        self._pred = None
+        self._rng = None
+        if self.corrupt == "predicted":
+            self.pred_path = self.cache_path.with_name(self.cache_path.stem + "_pred.npy")
+            assert self.pred_path.exists(), f"no predicted frames at {self.pred_path}: run predictor.py first"
+        if features is not None:
+            from cache_features import FeatureStore  # in idm_robustness
+
+            self.store = FeatureStore(features, cfg.encoder, cfg.clip_mode)
+            want = {"clean": ["clean"], "synthetic": ["clean", "synthetic"], "predicted": ["clean", "pred"]}[self.corrupt]
+            self.store.require(want)
 
     def __len__(self) -> int:
         return len(self.valid)
@@ -123,15 +149,45 @@ class IDMDataset(Dataset):
             self._cache = np.load(self.cache_path, mmap_mode="r")
         return torch.from_numpy(np.ascontiguousarray(self._cache[global_index])).permute(2, 0, 1).float() / 255
 
+    def _future(self, global_index: int) -> torch.Tensor:
+        if self.corrupt == "clean":
+            return self._img(global_index)
+        if self._rng is None:  # one generator per DataLoader worker, seeded differently in each
+            info = torch.utils.data.get_worker_info()
+            self._rng = np.random.default_rng(self.cfg.seed * 1000 + (info.id if info else 0))
+        if self._rng.random() >= 0.5:  # half the time the future frame stays clean
+            return self._img(global_index)
+        if self.corrupt == "predicted":
+            if self._pred is None:
+                self._pred = np.load(self.pred_path, mmap_mode="r")
+            img = np.ascontiguousarray(self._pred[global_index])
+        else:
+            from corruptions import random_synthetic
+
+            if self._cache is None:
+                self._cache = np.load(self.cache_path, mmap_mode="r")
+            img = random_synthetic(np.ascontiguousarray(self._cache[global_index]), self._rng)
+        return torch.from_numpy(img).permute(2, 0, 1).float() / 255
+
     def __getitem__(self, i: int) -> dict[str, torch.Tensor]:
         r = self.valid[i]
         h = self.cfg.horizon
-        return {
-            "img_now": self._img(self.index[r]),  # (3, H/2, W/2), floats in [0, 1]
-            "img_future": self._img(self.index[r + h]),
+        out = {
             "state": torch.from_numpy(self.states[r]),  # (6,) joint positions now
             "actions": torch.from_numpy(self.actions[r:r + h]),  # (horizon, 6)
         }
+        if self.features is not None:
+            if self._rng is None:
+                info = torch.utils.data.get_worker_info()
+                self._rng = np.random.default_rng(self.cfg.seed * 1000 + (info.id if info else 0))
+            variant = "clean"
+            if self.corrupt != "clean" and self._rng.random() < 0.5:
+                variant = "pred" if self.corrupt == "predicted" else "synthetic"
+            out.update(self.store.get(int(self.index[r]), int(self.index[r + h]), variant, self._rng))
+            return out
+        out["img_now"] = self._img(self.index[r])  # (3, H/2, W/2), floats in [0, 1]
+        out["img_future"] = self._future(self.index[r + h])
+        return out
 
 
 def action_stats(ds: IDMDataset) -> dict[str, torch.Tensor]:
