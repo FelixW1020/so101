@@ -64,7 +64,7 @@ phase0() {
 }
 
 first() {  # the original 9 checkpoints, as they are: a first look before any training
-  "$PY" eval_robust.py --runs 'idm_*_50ep' --test both --workers 24 2>&1 | quiet
+  "$PY" eval_robust.py --runs 'idm_*_50ep' --test rollouts --stride 5 --tag original --workers 16 2>&1 | quiet
 }
 
 phase1() {

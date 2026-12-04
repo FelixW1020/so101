@@ -116,6 +116,7 @@ def main() -> None:
     p.add_argument("--stride", type=int, default=1, help="use every n-th sample (frames 1/30 s apart are near-copies)")
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--tag", default="", help="output name suffix: eval_<test>_<tag>.csv (so runs don't overwrite)")
     args = p.parse_args()
 
     device = pick_device()
@@ -165,11 +166,12 @@ def main() -> None:
                   f"[{done:.0%}, {(time.time() - t0) / done * (1 - done) / 60:.0f} min left]", flush=True)
 
         OUT.mkdir(parents=True, exist_ok=True)
-        np.savez_compressed(OUT / f"eval_{src.name}.npz", err=err, grip=grip, smooth=smooth, affected=affected,
+        stem = f"eval_{src.name}" + (f"_{args.tag}" if args.tag else "")
+        np.savez_compressed(OUT / f"{stem}.npz", err=err, grip=grip, smooth=smooth, affected=affected,
                             episode=src.episode[rows], rows=rows, dont_move=dont_move,
                             models=np.array([m[0] for m in models]),
                             conds=np.array([f"{f}:{lv}" for f, lv in conds]))
-        with open(OUT / f"eval_{src.name}.csv", "w", newline="") as f:
+        with open(OUT / f"{stem}.csv", "w", newline="") as f:
             w = csv.writer(f)
             w.writerow(["model", "family", "level", "value", "mae", "ci_lo", "ci_hi", "clean_same_samples",
                         "gripper_mae", "smoothness", "affected_frac", "dont_move_mae"])
@@ -185,7 +187,7 @@ def main() -> None:
                                 round(float(err[m, 0, sel].mean()), 4),
                                 round(float(grip[m, c, sel].mean()), 4), round(float(smooth[m, c, sel].mean()), 4),
                                 round(float(sel.mean()), 3), round(float(dont_move[sel].mean()), 4)])
-        print(f"wrote {OUT / f'eval_{src.name}.csv'}")
+        print(f"wrote {OUT / f'{stem}.csv'}")
 
 
 if __name__ == "__main__":

@@ -61,7 +61,8 @@ def boot(per_sample: np.ndarray, eps: np.ndarray, n: int = 2000, seed: int = 0) 
 
 
 def main() -> None:
-    tests = sys.argv[1:] or [t for t in ("demos", "rollouts") if (OUT / f"eval_{t}.npz").exists()]
+    # names after "eval_": demos, rollouts, demos_study, ... (default: every eval_*.npz there is)
+    tests = sys.argv[1:] or sorted(p.stem[5:] for p in OUT.glob("eval_*.npz"))
     for test in tests:
         z = np.load(OUT / f"eval_{test}.npz")
         err, conds, eps = z["err"], list(z["conds"]), z["episode"]
