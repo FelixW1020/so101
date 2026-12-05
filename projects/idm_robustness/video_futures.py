@@ -56,7 +56,12 @@ def main():
     from diffusers import LTXConditionPipeline
     from diffusers.pipelines.ltx.pipeline_ltx_condition import LTXVideoCondition
 
-    pipe = LTXConditionPipeline.from_pretrained(args.model, torch_dtype=torch.bfloat16).to("cuda")
+    from transformers import AutoTokenizer
+
+    # LTX ships only spiece.model, which this transformers/protobuf pair can't convert; t5-base has
+    # the same 32k SentencePiece vocabulary as T5 v1.1 (LTX's text encoder) in the fast format.
+    tok = AutoTokenizer.from_pretrained("google-t5/t5-base")
+    pipe = LTXConditionPipeline.from_pretrained(args.model, tokenizer=tok, torch_dtype=torch.bfloat16).to("cuda")
     pipe.set_progress_bar_config(disable=True)
     src = RolloutSet()
     rows = [int(r) for r in src.rows(None, args.stride) if src.frame[r] >= CONTEXT - 1]
