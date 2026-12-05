@@ -1,0 +1,32 @@
+{
+  "fold0": {
+    "l1": 0.0178,
+    "l1_copy_now": 0.0232,
+    "psnr": 26.24,
+    "psnr_copy_now": 24.46
+  },
+  "fold1": {
+    "l1": 0.0175,
+    "l1_copy_now": 0.0224,
+    "psnr": 26.82,
+    "psnr_copy_now": 24.94
+  },
+  "fold2": {
+    "l1": 0.0175,
+    "l1_copy_now": 0.022,
+    "psnr": 26.68,
+    "psnr_copy_now": 24.99
+  },
+  "fold3": {
+    "l1": 0.0195,
+    "l1_copy_now": 0.0235,
+    "psnr": 25.98,
+    "psnr_copy_now": 24.46
+  },
+  "fold4": {
+    "l1": 0.0174,
+    "l1_copy_now": 0.0223,
+    "psnr": 26.7,
+    "psnr_copy_now": 24.93
+  }
+}
