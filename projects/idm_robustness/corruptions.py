@@ -42,6 +42,7 @@ LEVELS: dict[str, list[float]] = {
     "block_missing": [0.2, 0.4, 0.6, 0.8, 1.0],
     "wrong_moment": [0.2, 0.4, 0.6, 0.8, 1.0],
     "predicted": [0.2, 0.4, 0.6, 0.8, 1.0],
+    "video_model": [0.2, 0.4, 0.6, 0.8, 1.0],
 }
 SYNTHETIC = ["blur", "lowres", "jpeg", "noise"]  # training arm B draws from these
 BLOCK_FAMILIES = ("block_moved", "block_missing")  # only change frames where the block is still at its start
@@ -190,7 +191,7 @@ def corrupt(family: str, level: int, fut: np.ndarray, now: np.ndarray, rng: np.r
         return block_missing(fut, info, v) if family == "block_missing" else block_moved(fut, info, v, rng)
     if family == "wrong_moment":
         return ctx["frame_at"](round(v * FPS))
-    if family == "predicted":
+    if family in ("predicted", "video_model"):
         return ((1 - v) * fut.astype(np.float32) + v * ctx["pred"].astype(np.float32)).round().astype(np.uint8)
     raise ValueError(f"unknown corruption {family!r}")
 
@@ -210,7 +211,7 @@ def contact_sheet(out: Path) -> None:
     ctx = ep.context(t + 15, pred=None)
     rows = []
     for fam in LEVELS:
-        if fam == "predicted":
+        if fam in ("predicted", "video_model"):
             continue
         tiles = [fut] + [corrupt(fam, lv, fut, now, np.random.default_rng(lv), ctx) for lv in range(1, 6)]
         row = np.concatenate([cv2.resize(x, (160, 213)) for x in tiles], 1)

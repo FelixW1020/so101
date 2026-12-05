@@ -34,6 +34,7 @@ from corruptions import BLOCK_FAMILIES, LEVELS, block_present, corrupt
 
 sys.path.insert(0, str(REPO / "projects" / "video_action"))
 from train import prepare_images  # noqa: E402
+from encoders import FROZEN, backbone  # noqa: E402
 
 RUNS = REPO / "models" / "video_action"
 
@@ -71,6 +72,8 @@ class DamagedFrames(Dataset):
                     affected = block_present(fut, ctx["block"])
             if family == "predicted":
                 ctx = {"pred": src.pred_image(r + h)}
+            if family == "video_model":
+                ctx = {"pred": src.vid_image(r + h)}
             fut = corrupt(family, level, fut, now, rng, ctx)
 
         def t(x):
@@ -95,8 +98,8 @@ def predict_all(models, batch, device) -> list[torch.Tensor]:
         elif cfg.blind == "state_only":
             now, fut = torch.zeros_like(now), torch.zeros_like(fut)
         state = (state_raw - stats["state_mean"]) / stats["state_std"]
-        frozen = cfg.encoder in ("vjepa2", "vjepa2_clip", "dinov2") and cfg.blind == "none"
-        key = (cfg.encoder, cfg.clip_mode)
+        frozen = cfg.encoder in FROZEN and cfg.blind == "none"
+        key = (backbone(cfg.encoder), cfg.clip_mode)
         with torch.autocast(device.type, dtype=torch.bfloat16, enabled=device.type == "cuda"):
             if frozen:
                 if key not in shared:
@@ -116,6 +119,7 @@ def main() -> None:
     p.add_argument("--stride", type=int, default=1, help="use every n-th sample (frames 1/30 s apart are near-copies)")
     p.add_argument("--batch-size", type=int, default=64)
     p.add_argument("--workers", type=int, default=6)
+    p.add_argument("--rows-file", default=None, help="score only these table rows (.npy), e.g. those with video-model frames")
     p.add_argument("--tag", default="", help="output name suffix: eval_<test>_<tag>.csv (so runs don't overwrite)")
     args = p.parse_args()
 
@@ -132,8 +136,11 @@ def main() -> None:
 
     for src, episodes in test_sources(args.test):
         rows = src.rows(episodes, args.stride)
-        has_pred = all(part.pred_path.exists() for part in getattr(src, "parts", [src]))
-        families = args.families or [f for f in LEVELS if f != "predicted" or has_pred]
+        if args.rows_file:
+            rows = np.intersect1d(src.rows(episodes), np.load(args.rows_file))
+        has = {"predicted": all(part.pred_path.exists() for part in getattr(src, "parts", [src])),
+               "video_model": all(part.vid_path.exists() for part in getattr(src, "parts", [src])) and bool(args.rows_file)}
+        families = args.families or [f for f in LEVELS if has.get(f, True)]
         conds = [("clean", 0)] + [(f, lv) for f in families for lv in range(1, 6)]
         n_m, n_c, n = len(models), len(conds), len(rows)
         err = np.zeros((n_m, n_c, n), np.float32)

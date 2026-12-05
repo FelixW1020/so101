@@ -38,17 +38,19 @@ class IDM(nn.Module):
         """build_backbone=False skips loading the frozen encoder (training from cached features)."""
         super().__init__()
         self.encoder = build_encoder(encoder, clip_mode) if build_backbone else None
-        kinds = {"vjepa2_clip": ("pair", True), "dinov2": ("frame", True)}
+        kinds = {"vjepa2_clip": ("pair", True), "dinov2": ("frame", True), "dinov2_joint": ("joint", True)}
         self.kind, self.uses_tokens = kinds.get(encoder, ("frame", False))
         self.horizon = horizon
         self.n_joints = n_joints
         token_dim = 1024  # ViT-L
         self.probe = AttentiveProbe(token_dim) if self.uses_tokens else None
+        # joint: tag each frame's tokens so the probe can tell now from future
+        self.frame_tag = nn.Parameter(torch.randn(2, 1, token_dim) * 0.02) if self.kind == "joint" else None
         if self.uses_tokens:
             d = self.probe.dim
         else:
             d = self.encoder.dim if self.encoder is not None else token_dim
-        n_in = d + n_joints if self.kind == "pair" else 3 * d + n_joints
+        n_in = d + n_joints if self.kind in ("pair", "joint") else 3 * d + n_joints
         self.head = nn.Sequential(
             nn.Linear(n_in, hidden),
             nn.LayerNorm(hidden),
@@ -67,16 +69,22 @@ class IDM(nn.Module):
         f_now, f_future = both.chunk(2)
         return {"now": f_now, "future": f_future}
 
-    def head_from_features(self, feats: dict[str, torch.Tensor], state: torch.Tensor) -> torch.Tensor:
+    def head_input(self, feats: dict[str, torch.Tensor]) -> torch.Tensor:
+        """What the MLP sees from the images (everything but the joint state)."""
         if self.kind == "pair":
-            x = torch.cat([self.probe(feats["pair"]), state], dim=-1)
-        else:
-            f_now, f_future = feats["now"], feats["future"]
-            if self.uses_tokens:
-                f_now, f_future = self.probe(torch.cat([f_now, f_future])).chunk(2)
-            elif f_now.dim() == 3:  # cached unpooled tokens for the mean-pooled vjepa2
-                f_now, f_future = f_now.float().mean(1), f_future.float().mean(1)
-            x = torch.cat([f_now, f_future, f_future - f_now, state], dim=-1)
+            return self.probe(feats["pair"])
+        f_now, f_future = feats["now"], feats["future"]
+        if self.kind == "joint":
+            tokens = torch.cat([f_now + self.frame_tag[0], f_future + self.frame_tag[1]], dim=1)
+            return self.probe(tokens)
+        if self.uses_tokens:
+            f_now, f_future = self.probe(torch.cat([f_now, f_future])).chunk(2)
+        elif f_now.dim() == 3:  # cached unpooled tokens for the mean-pooled vjepa2
+            f_now, f_future = f_now.float().mean(1), f_future.float().mean(1)
+        return torch.cat([f_now, f_future, f_future - f_now], dim=-1)
+
+    def head_from_features(self, feats: dict[str, torch.Tensor], state: torch.Tensor) -> torch.Tensor:
+        x = torch.cat([self.head_input(feats), state], dim=-1)
         return self.head(x).view(-1, self.horizon, self.n_joints)
 
     def forward(self, img_now: torch.Tensor, img_future: torch.Tensor, state: torch.Tensor) -> torch.Tensor:
@@ -88,4 +96,5 @@ class IDM(nn.Module):
         enc = self.encoder
         return {"head": self.head.state_dict(),
                 "probe": self.probe.state_dict() if self.probe is not None else None,
+                "frame_tag": self.frame_tag.detach().cpu() if self.frame_tag is not None else None,
                 "encoder": enc.state_dict() if enc is not None and enc.trainable else None}

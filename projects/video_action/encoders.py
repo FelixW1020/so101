@@ -17,6 +17,8 @@ Added for the robustness study (projects/idm_robustness):
   vjepa2_clip  V-JEPA 2 ViT-L, frozen, fed the two frames as one clip so it sees the motion. Its
                patch tokens are kept (pooled to an 8 x 8 grid per time step) and a small attentive
                probe (learned queries attending over the tokens) reads them, instead of one average.
+  dinov2_joint DINOv2 ViT-L, frozen, but one probe reads both frames' token grids together, as the
+               vjepa2_clip probe does. Separates "video pretraining" from "seeing both frames at once".
   dinov2       DINOv2 ViT-L, frozen, one image at a time, same probe. A control: a large pretrained
                ViT that never saw video.
 
@@ -160,7 +162,13 @@ class AttentiveProbe(nn.Module):
         return self.out(z.flatten(1))
 
 
-ENCODERS = ["scratch", "imagenet", "vjepa2", "vjepa2_clip", "dinov2"]
+ENCODERS = ["scratch", "imagenet", "vjepa2", "vjepa2_clip", "dinov2", "dinov2_joint"]
+FROZEN = {"vjepa2", "vjepa2_clip", "dinov2", "dinov2_joint"}  # never trained; features can be cached
+
+
+def backbone(name: str) -> str:
+    """Encoders that run the same frozen network share it (and its cached features)."""
+    return "dinov2" if name == "dinov2_joint" else name
 
 
 def build_encoder(name: str, clip_mode: str = "2") -> nn.Module:
@@ -172,6 +180,6 @@ def build_encoder(name: str, clip_mode: str = "2") -> nn.Module:
         return VJEPA2Encoder()
     if name == "vjepa2_clip":
         return VJEPA2ClipEncoder(clip_mode)
-    if name == "dinov2":
+    if name in ("dinov2", "dinov2_joint"):
         return DINOv2Encoder()
     raise ValueError(f"unknown encoder {name!r}; use one of {ENCODERS}")

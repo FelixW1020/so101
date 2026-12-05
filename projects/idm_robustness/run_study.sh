@@ -7,6 +7,7 @@
 #   ./run_study.sh phase2     # train the 5-fold predictor, write predicted frames             (~2-4 GPU-h)
 #   ./run_study.sh phase3     # training arms B (synthetic) and C (predicted), 3 seeds         (~6-10 GPU-h)
 #   ./run_study.sh all
+#   ./run_study.sh stronger   # joint-probe DINOv2, feature-shift diagnosis, real video-model frames  (~3-4 GPU-h)
 #
 # No new demos: train on demos 0-44, pick the checkpoint on 45-49, report on 50-54 and on the 69
 # rollouts (eval_robust.py). "45 demos" is the largest training set, the 50 of the original study
@@ -22,7 +23,7 @@ FEAT="$HERE/../../data/block_to_bin/features"
 PAR="${PAR:-3}"
 SPLIT=(--val-episodes 45 46 47 48 49 --test-episodes 50 51 52 53 54)
 SEEDS=(0 1 2)
-FROZEN=(vjepa2 vjepa2_clip dinov2)
+FROZEN=(vjepa2 vjepa2_clip dinov2 dinov2_joint)
 quiet() { grep --line-buffered -v -E "dylib|torchcodec|FFmpeg|^\s+File|^Traceback|exception|^\[end|Svt"; }
 
 # train ENCODER N SEED [extra args...]  (skips if done; frozen encoders read cached features)
@@ -90,12 +91,25 @@ phase3() {
   phase1   # re-score everything, now with the predicted family and the new arms
 }
 
+stronger() {  # after the main study: the DINOv2 joint-probe control, the feature-shift diagnosis,
+              # and every 45-demo model scored on frames from a real video model (LTX-Video)
+  [ -f "$HERE/../../data/block_to_bin/cache_front_320x240_pred.npy" ] || "$PY" predictor.py write 2>&1 | quiet
+  "$PY" cache_features.py --encoder dinov2 2>&1 | quiet
+  for s in "${SEEDS[@]}"; do train dinov2_joint 45 "$s"; done
+  "$PY" eval_robust.py --runs 'idm_dinov2_joint_45ep*' --test both --workers 24 --tag joint 2>&1 | quiet
+  "$PY" feature_shift.py 2>&1 | quiet
+  "$PY" video_futures.py --stride "${VSTRIDE:-60}" 2>&1 | quiet
+  "$PY" eval_robust.py --runs 'idm_*_45ep*' --test rollouts --workers 24 --tag video \
+    --rows-file "$HERE/../../results/idm_robustness/video_rows_rollouts.npy" --families video_model 2>&1 | quiet
+}
+
 case "${1:-all}" in
   first) first ;;
   phase0) phase0 ;;
   phase1) phase1 ;;
   phase2) phase2 ;;
   phase3) phase3 ;;
+  stronger) stronger ;;
   all) phase0; phase2; phase3 ;;
   *) echo "usage: $0 first|phase0|phase1|phase2|phase3|all"; exit 1 ;;
 esac

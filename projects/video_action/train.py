@@ -34,7 +34,7 @@ from torch.utils.data import DataLoader
 
 from config import Config
 from data import IDMDataset, action_stats
-from encoders import ENCODERS
+from encoders import ENCODERS, FROZEN
 from model import IDM
 
 
@@ -159,7 +159,7 @@ def main() -> None:
     random.seed(cfg.seed)
     np.random.seed(cfg.seed)
     if args.features is not None:
-        assert cfg.encoder in ("vjepa2", "vjepa2_clip", "dinov2"), "cached features are for frozen encoders"
+        assert cfg.encoder in FROZEN, "cached features are for frozen encoders"
         assert cfg.blind == "none", "blind baselines read images; run them without --features"
     device = pick_device()
     cfg.out_dir.mkdir(parents=True, exist_ok=True)
@@ -181,7 +181,8 @@ def main() -> None:
     test_loader = DataLoader(test_ds, shuffle=False, **loader_kw) if test_ds else None
 
     model = IDM(cfg.encoder, cfg.horizon, clip_mode=cfg.clip_mode, build_backbone=args.features is None).to(device)
-    head_params = list(model.head.parameters()) + (list(model.probe.parameters()) if model.probe is not None else [])
+    head_params = list(model.head.parameters()) + (list(model.probe.parameters()) if model.probe is not None else []) \
+        + ([model.frame_tag] if model.frame_tag is not None else [])
     groups = [{"params": head_params, "lr": cfg.lr}]
     if model.encoder is not None and model.encoder.trainable:
         # Pretrained weights are already good; big updates would wreck them.

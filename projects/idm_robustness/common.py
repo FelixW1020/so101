@@ -24,6 +24,7 @@ sys.path.insert(0, str(VA))
 from config import Config  # noqa: E402
 from data import build_frame_cache  # noqa: E402
 from model import IDM  # noqa: E402
+from encoders import FROZEN, backbone  # noqa: E402
 
 DEMOS = REPO / "data" / "block_to_bin"
 ROLLOUTS = sorted((REPO / "data" / "eval").glob("act_*"))
@@ -67,10 +68,12 @@ class FrameSource:
         self._cache = None
         self.pred_path = self.root / "cache_front_320x240_pred.npy"  # the predictor's frames (phase 2)
         self._pred = None
+        self.vid_path = self.root / "cache_front_320x240_vid.npy"  # an off-the-shelf video model's frames
+        self._vid = None
 
     def __getstate__(self):  # DataLoader workers reopen the memory-mapped caches themselves
         d = dict(self.__dict__)
-        d["_cache"] = d["_pred"] = None
+        d["_cache"] = d["_pred"] = d["_vid"] = None
         return d
 
     @property
@@ -92,6 +95,16 @@ class FrameSource:
     def pred_image(self, row: int):
         p = self.pred
         return None if p is None else np.asarray(p[self.index[row]])
+
+    @property
+    def vid(self) -> np.ndarray | None:
+        if self._vid is None and self.vid_path.exists():
+            self._vid = np.load(self.vid_path, mmap_mode="r")
+        return self._vid
+
+    def vid_image(self, row: int):
+        v = self.vid
+        return None if v is None else np.asarray(v[self.index[row]])
 
     def episodes(self) -> list[int]:
         return sorted(int(e) for e in np.unique(self.episode))
@@ -138,8 +151,8 @@ def load_checkpoint(path: Path, device: torch.device, encoder_pool: dict | None 
     between checkpoints that use the same one (they're identical, and each ViT-L is 1.2 GB)."""
     ck = torch.load(path, map_location="cpu", weights_only=False)
     cfg = Config.from_dict(ck["config"])
-    key = (cfg.encoder, cfg.clip_mode)
-    frozen = cfg.encoder in ("vjepa2", "vjepa2_clip", "dinov2")
+    key = (backbone(cfg.encoder), cfg.clip_mode)
+    frozen = cfg.encoder in FROZEN
     shared = encoder_pool.get(key) if (encoder_pool is not None and frozen) else None
     model = IDM(cfg.encoder, cfg.horizon, clip_mode=cfg.clip_mode, build_backbone=shared is None)
     if shared is not None:
@@ -149,6 +162,8 @@ def load_checkpoint(path: Path, device: torch.device, encoder_pool: dict | None 
     model.head.load_state_dict(ck["head"])
     if ck.get("probe") is not None:
         model.probe.load_state_dict(ck["probe"])
+    if ck.get("frame_tag") is not None:
+        model.frame_tag.data.copy_(ck["frame_tag"])
     if ck.get("encoder") is not None:
         model.encoder.load_state_dict(ck["encoder"])
     stats = {k: v.to(device) for k, v in ck["stats"].items()}
@@ -205,3 +220,7 @@ class RolloutSet(FrameSource):
     def pred_image(self, row: int):
         p = self.parts[self.part[row]].pred
         return None if p is None else np.asarray(p[self.index[row]])
+
+    def vid_image(self, row: int):
+        v = self.parts[self.part[row]].vid
+        return None if v is None else np.asarray(v[self.index[row]])

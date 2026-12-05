@@ -27,19 +27,21 @@ import numpy as np
 OUT = Path(__file__).resolve().parents[2] / "results" / "idm_robustness"
 LABELS = {"scratch": "from scratch (ResNet-18)", "imagenet": "ImageNet (ResNet-18)",
           "vjepa2": "V-JEPA 2, mean-pooled stills", "vjepa2_clip": "V-JEPA 2, clip + probe",
-          "dinov2": "DINOv2 + probe"}
+          "dinov2": "DINOv2 + probe",
+          "dinov2_joint": "DINOv2, both frames to one probe"}
 COLORS = {"scratch": "#6b6b6b", "imagenet": "#2a6fdb", "vjepa2": "#d9480f", "vjepa2_clip": "#a61e4d",
-          "dinov2": "#2b8a3e"}
+          "dinov2": "#2b8a3e",
+          "dinov2_joint": "#8bc34a"}
 TITLES = {"blur": "Blur", "lowres": "Low resolution", "jpeg": "JPEG compression", "noise": "Noise",
           "arm_smear": "Arm smeared", "color": "Colour drift", "block_moved": "Block moved",
           "block_missing": "Block missing", "wrong_moment": "Wrong moment (control)",
-          "predicted": "Predicted frame"}
+          "predicted": "Predicted frame", "video_model": "Video-model frame (LTX-Video)"}
 BLOCK = ("block_moved", "block_missing")
 
 
 def parse(name: str) -> dict:
     """idm_<encoder>_<N>ep[_now_only|_state_only][_synthetic|_predicted][_clip4][_s<seed>]"""
-    m = re.match(r"idm_(scratch|imagenet|vjepa2_clip|vjepa2|dinov2)_(\d+)ep(.*)", name)
+    m = re.match(r"idm_(scratch|imagenet|vjepa2_clip|vjepa2|dinov2_joint|dinov2)_(\d+)ep(.*)", name)
     enc, n, rest = m.group(1), int(m.group(2)), m.group(3)
     blind = "now_only" if "_now_only" in rest else "state_only" if "_state_only" in rest else "none"
     arm = "synthetic" if "_synthetic" in rest else "predicted" if "_predicted" in rest else "clean"

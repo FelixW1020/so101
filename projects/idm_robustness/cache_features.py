@@ -33,7 +33,9 @@ N_SYNTH = 4
 
 
 def key(encoder: str, clip_mode: str = "2") -> str:
-    return f"vjepa2_clip{clip_mode}" if encoder == "vjepa2_clip" else encoder
+    if encoder == "vjepa2_clip":
+        return f"vjepa2_clip{clip_mode}"
+    return "dinov2" if encoder == "dinov2_joint" else encoder  # same frozen network, same features
 
 
 class FeatureStore:

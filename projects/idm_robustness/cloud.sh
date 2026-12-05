@@ -18,10 +18,10 @@ if [ "$WHAT" = push ]; then
   for d in data/eval/act_*; do   # rollouts (their table, metadata and front-camera video only)
     "${RSYNC[@]}" --exclude '*wrist*' --exclude 'cache_*.npy' "$d/" "$HOST:so101/$d/"
   done
-  for d in models/video_action/idm_*_{10,25,50}ep; do  # the original 9 checkpoints
-    [ -d "$d" ] && "${RSYNC[@]}" "$d" "$HOST:so101/models/video_action/"
-  done
-  ssh "$HOST" 'cd ~/lerobot && export PATH=$HOME/.local/bin:$PATH && uv pip install --python .venv/bin/python "transformers>=5.4.0,<5.6.0" matplotlib opencv-python-headless scipy -q && sudo apt-get install -y -qq tmux >/dev/null'
+  "${RSYNC[@]}" --include '*/' --include 'best.pt' --include 'summary.json' --include 'config.json' --exclude '*' \
+    models/video_action/ "$HOST:so101/models/video_action/"   # every trained checkpoint
+  [ -d models/idm_robustness ] && "${RSYNC[@]}" models/idm_robustness/ "$HOST:so101/models/idm_robustness/"  # predictor
+  ssh "$HOST" 'cd ~/lerobot && export PATH=$HOME/.local/bin:$PATH && uv pip install --python .venv/bin/python "transformers>=5.4.0,<5.6.0" "diffusers>=0.34" sentencepiece imageio matplotlib opencv-python-headless scipy -q && sudo apt-get install -y -qq tmux >/dev/null'
   echo "Pushed. Start:  ssh $HOST -t 'tmux new -A -s study'  then  ~/so101/projects/idm_robustness/run_study.sh all"
 elif [ "$WHAT" = pull ]; then
   "${RSYNC[@]}" "$HOST:so101/results/idm_robustness/" results/idm_robustness/
