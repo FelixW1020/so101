@@ -1,0 +1,10 @@
+{
+  "model": "Lightricks/LTX-Video-0.9.7-distilled",
+  "steps": 8,
+  "samples": 963,
+  "context_frames": 9,
+  "l1": 0.038,
+  "l1_copy_now": 0.0222,
+  "psnr": 21.9368,
+  "psnr_copy_now": 24.0383
+}

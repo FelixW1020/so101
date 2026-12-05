@@ -88,6 +88,27 @@ The "predicted" frames come from a small U-Net, not a modern video model, and it
 milder or different. The ViT-g V-JEPA 2 was not tried. The original plan's real-arm phase was
 dropped (no new data), so none of this is checked closed-loop.
 
+## Stronger evidence (second GPU session)
+
+Three follow-ups, run with `run_study.sh stronger`:
+
+1. **Why per-frame V-JEPA 2 breaks** (`feature_shift.py`, `feature_shift.png`). For each model's
+   head input x(now, future): damage / motion = |x(now, damaged) - x(now, future)| / |x(now, future) - x(now, now)|.
+   At level 3, V-JEPA 2 with each frame alone sits at 6-10 for blur, low resolution, JPEG and noise.
+   The clip model stays below 1 for every kind of damage.
+2. **Is it video pretraining or seeing both frames?** `dinov2_joint` feeds both DINOv2 token grids to
+   one probe, as the clip model does. On rollouts it scores 4.07 clean and breaks at 7 of 45 levels,
+   against 25 for DINOv2 with the frames apart and 2 for the V-JEPA 2 clip model. Most of the gap
+   comes from joint reading; video pretraining adds a little, mostly on blur.
+3. **Frames from a real video model** (`video_futures.py`, `video_model.png/.md`, `video_samples.jpg`).
+   LTX-Video 0.9.7 (distilled, zero-shot) continues 9 context frames. For 963 rollout samples it
+   keeps the frame 0.5 s ahead, with pixel L1 0.038 against 0.022 for copying the current frame.
+   Reading these frames, every IDM scores worse than the current-frame-only IDM (5.77). The best is
+   the V-JEPA 2 clip model trained on predicted frames, 5.62 [5.36, 5.93], a tie. Training on
+   U-Net-predicted frames beats synthetic damage here for 3 of 5 encoders, by small margins. Caveat:
+   LTX doesn't know the task, so many futures show motion that never happened. Part of the error
+   is the IDM reading a wrong future correctly.
+
 ## Data: nothing new recorded
 
 | set | what | used for |

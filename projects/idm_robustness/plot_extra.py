@@ -41,14 +41,14 @@ def feature_shift():
         y = [d[e]["ratio"][f"{k}:3"] for k in fams]
         ax.bar(np.arange(len(fams)) + (i - (len(encs) - 1) / 2) * w, y, w, color=COLOR[e], label=LABEL[e])
     ax.axhline(1, color="#17181b", lw=1, ls=":")
-    ax.text(len(fams) - 0.5, 1.04, "damage moves the features as much as real motion", ha="right", va="bottom", fontsize=8.5)
+    ax.text(-0.45, 1.04, "above this line, damage moves the features more than real motion does", ha="left", va="bottom", fontsize=8.5, bbox=dict(fc="white", ec="none", pad=1))
     ax.set_yscale("log")
     ax.set_xticks(range(len(fams)), [FAM[k] for k in fams])
     ax.set_ylabel("feature change from damage\n÷ change from real motion")
     ax.set_title("How loud the damage is, as the action head sees it (level 3 of 5, test demos)", fontsize=11)
-    ax.legend(ncol=3, fontsize=8.5, frameon=False, loc="upper left")
+    ax.legend(ncol=3, fontsize=8.5, frameon=False, loc="upper center", bbox_to_anchor=(0.5, -0.1))
     fig.tight_layout()
-    fig.savefig(OUT / "feature_shift.png", dpi=200)
+    fig.savefig(OUT / "feature_shift.png", dpi=200, bbox_inches="tight")
     print("wrote feature_shift.png")
 
 
@@ -110,14 +110,16 @@ def video_model():
             ax.plot([x - w * 0.46, x + w * 0.46], [r[2], r[2]], color="#17181b", lw=1.2)
     if now_only:
         ax.axhline(no, color="#17181b", ls=":", lw=1)
-        ax.text(len(encs) - 0.5, no, " current-frame-only IDM", va="bottom", ha="right", fontsize=8.5)
-    ax.set_xticks(range(len(encs)), [LABEL[e] for e in encs], fontsize=9)
+        ax.text(-0.5, no + 0.08, "current-frame-only IDM", va="bottom", ha="left", fontsize=8.5)
+    ax.set_xticks(range(len(encs)), [LABEL[e].replace(", ", "\n") for e in encs], fontsize=9)
+    ax.set_ylim(0, 9.6)
     ax.set_ylabel("action error (lower is better)")
     ax.set_title("Reading LTX-Video's guess of the future (bars) vs the real future (black ticks)", fontsize=11)
     handles = [plt.Rectangle((0, 0), 1, 1, color="#555", alpha=shade[a]) for a in arms]
-    ax.legend(handles, [f"trained on {ARM[a]}" for a in arms], frameon=False, fontsize=8.5, loc="upper left")
+    ax.legend(handles, [f"trained on {ARM[a]}" for a in arms], frameon=False, fontsize=8.5, ncol=3,
+              loc="upper center", bbox_to_anchor=(0.5, -0.16))
     fig.tight_layout()
-    fig.savefig(OUT / "video_model.png", dpi=200)
+    fig.savefig(OUT / "video_model.png", dpi=200, bbox_inches="tight")
     print("wrote video_model.png and video_model.md")
 
 
