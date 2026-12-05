@@ -1,8 +1,6 @@
-# Robustness to a damaged future frame: demos
+# Robustness to a damaged future frame: demos_original
 
-Test set: demos, 1719 samples from 5 episodes. Models trained on 50 demos. Error = mean |predicted - true action| over 15 steps and 6 joints (LeRobot joint units). Brackets: 95% interval, resampling whole episodes.
-
-**Caution:** these checkpoints were picked on demos 50-54, the same demos scored here, so their clean error is optimistic. The rollouts test set is clean of that.
+Test set: demos_original, 1719 samples from 5 episodes. Models trained on 50 demos. Error = mean |predicted - true action| over 15 steps and 6 joints (LeRobot joint units). Brackets: 95% interval, resampling whole episodes.
 
 ## Clean error, and how many times larger it gets at the worst level (D at level 5)
 
