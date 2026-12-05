@@ -10,3 +10,5 @@ outputs/
 results/camera_snapshots/
 # 824 MB, over GitHub's limit; rerun eval_robust.py --test rollouts
 results/idm_robustness/eval_rollouts.npz
+results/idm_robustness/eval_rollouts_all.npz
+results/idm_robustness/eval_rollouts_all.csv

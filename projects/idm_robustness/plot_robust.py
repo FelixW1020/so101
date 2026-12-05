@@ -25,10 +25,10 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 OUT = Path(__file__).resolve().parents[2] / "results" / "idm_robustness"
-LABELS = {"scratch": "from scratch (ResNet-18)", "imagenet": "ImageNet (ResNet-18)",
-          "vjepa2": "V-JEPA 2, mean-pooled stills", "vjepa2_clip": "V-JEPA 2, clip + probe",
-          "dinov2": "DINOv2 + probe",
-          "dinov2_joint": "DINOv2, both frames to one probe"}
+LABELS = {"scratch": "ResNet-18, scratch", "imagenet": "ResNet-18, ImageNet",
+          "vjepa2": "V-JEPA 2, each frame alone", "vjepa2_clip": "V-JEPA 2, one clip",
+          "dinov2": "DINOv2, each frame alone",
+          "dinov2_joint": "DINOv2, both frames together"}
 COLORS = {"scratch": "#6b6b6b", "imagenet": "#2a6fdb", "vjepa2": "#d9480f", "vjepa2_clip": "#a61e4d",
           "dinov2": "#2b8a3e",
           "dinov2_joint": "#8bc34a"}
@@ -113,7 +113,7 @@ def main() -> None:
             sel = affected[col[f"{fam}:1"]] if fam in BLOCK else np.ones(err.shape[2], bool)
             ax.axhline(dont_move[sel].mean(), ls="--", color="#999", lw=1, label="don't move")
             for e in now_only:
-                ax.axhline(e[col["clean:0"]][sel].mean(), ls=":", color="#111", lw=1.2, label="now-only IDM")
+                ax.axhline(e[col["clean:0"]][sel].mean(), ls=":", color="#111", lw=1.2, label="current-frame-only IDM")
             title = TITLES[fam] + (f"  ({sel.mean():.0%} of samples)" if fam in BLOCK else "")
             ax.set_title(title, fontsize=10)
             ax.set_xticks(range(6))
@@ -125,7 +125,7 @@ def main() -> None:
         h, l = axes[0, 0].get_legend_handles_labels()
         uniq = dict(zip(l, h))
         fig.legend(uniq.values(), uniq.keys(), loc="lower center", ncol=len(uniq), fontsize=9, frameon=False)
-        fig.suptitle(f"IDM action error as the future frame gets worse ({test} test set, {n_max} training demos)", fontsize=12)
+        fig.suptitle(f"IDM action error as the future frame gets worse ({test.split('_')[0]} test set, {n_max} training demos)", fontsize=12)
         fig.tight_layout(rect=(0, 0.05, 1, 0.97))
         fig.savefig(OUT / f"robust_{test}.png", dpi=160)
         plt.close(fig)
@@ -185,13 +185,15 @@ def main() -> None:
         if len(arms) > 1:
             fams = ["clean"] + [f for f in families if f != "wrong_moment"]
             arm_col = {"clean": "#868e96", "synthetic": "#1c7ed6", "predicted": "#e8590c"}
-            arm_lab = {"clean": "A: clean frames", "synthetic": "B: synthetic damage", "predicted": "C: predicted frames"}
+            arm_lab = {"clean": "clean frames", "synthetic": "+ synthetic damage", "predicted": "+ predicted frames"}
             fig, ax = plt.subplots(figsize=(1.0 * len(fams) + 2, 4))
             md += ["", "## Training arms: error averaged over levels 1-5 (clean column: level 0), all encoders averaged",
                    "", "| arm | " + " | ".join(TITLES.get(f, "Clean") for f in fams) + " |", "|---|" + "---:|" * len(fams)]
             w = 0.8 / len(arms)
             for j, arm in enumerate(arms):
-                idx = [i for k, v in groups.items() if k[1] == n_max and k[3] == "none" and k[2] == arm and not k[4] for i in v]
+                # only encoders trained all three ways, so the arms average over the same models
+                idx = [i for k, v in groups.items() if k[1] == n_max and k[3] == "none" and k[2] == arm and not k[4]
+                       and k[0] != "dinov2_joint" for i in v]
                 encs_here = {runs[i]["encoder"] for i in idx}
                 e = err[idx].mean(0)
                 ys, lo, hi = [], [], []
@@ -202,12 +204,12 @@ def main() -> None:
                     b = boot(x, eps[sel])[0]
                     ys.append(x.mean()); lo.append(np.percentile(b, 2.5)); hi.append(np.percentile(b, 97.5))
                 xs = np.arange(len(fams)) + (j - (len(arms) - 1) / 2) * w
-                ax.bar(xs, ys, w, color=arm_col[arm], label=f"{arm_lab[arm]} ({len(encs_here)} encoders)")
+                ax.bar(xs, ys, w, color=arm_col[arm], label=f"trained on {arm_lab[arm]}")
                 ax.errorbar(xs, ys, [np.array(ys) - lo, np.array(hi) - ys], fmt="none", ecolor="#222", lw=0.8)
                 md.append(f"| {arm_lab[arm]} | " + " | ".join(f"{y:.2f}" for y in ys) + " |")
             ax.set_xticks(range(len(fams)), [TITLES.get(f, "Clean") for f in fams], rotation=30, ha="right", fontsize=8)
             ax.set_ylabel("action error (lower is better)")
-            ax.set_title(f"Does training on damaged frames help? ({test} test set)")
+            ax.set_title(f"Training on damaged frames ({test.split('_')[0]}, averaged over the five encoders trained all three ways)")
             ax.legend(fontsize=8, frameon=False)
             ax.grid(axis="y", alpha=0.3)
             fig.tight_layout()
