@@ -1,0 +1,965 @@
+Downloading: "https://download.pytorch.org/models/resnet18-f37072fd.pth" to /home/shadeform/.cache/torch/hub/checkpoints/resnet18-f37072fd.pth
+  0%|          | 0.00/44.7M [00:00<?, ?B/s] 85%|████████▍ | 37.9M/44.7M [00:00<00:00, 397MB/s]100%|██████████| 44.7M/44.7M [00:00<00:00, 400MB/s]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  68%|██████▊   | 397/587 [00:00<00:00, 3961.54it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4880.30it/s]
+3 models on cuda: idm_imagenet_50ep, idm_scratch_50ep, idm_vjepa2_50ep
+    response.raise_for_status()
+    raise HTTPStatusError(message, request=request, response=self)
+httpx.HTTPStatusError: Client error '401 Unauthorized' for url 'https://huggingface.co/api/datasets/local/x/refs'
+For more information check: https://developer.mozilla.org/en-US/docs/Web/HTTP/Status/401
+
+
+    main()
+    for src, episodes in test_sources(args.test):
+                         ^^^^^^^^^^^^^^^^^^^^^^^
+    out.append((RolloutSet(), None))
+                ^^^^^^^^^^^^
+    parts = [FrameSource(r) for r in ROLLOUTS]
+             ^^^^^^^^^^^^^^
+    cache = build_frame_cache(LeRobotDataset("local/x", root=self.root), "observation.images.front")
+                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    self.revision = get_safe_version(self.repo_id, self.revision)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    hub_versions = get_repo_versions(repo_id) if token is None else get_repo_versions(repo_id, token=token)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^
+    repo_refs = api.list_repo_refs(repo_id, repo_type="dataset")
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+    hf_raise_for_status(response)
+    raise _format(RepositoryNotFoundError, message, response, repo_type=repo_type, repo_id=repo_id) from e
+huggingface_hub.errors.RepositoryNotFoundError: 401 Client Error. (Request ID: Root=1-6b133b60-6448f28a29d39a9f3f6e15e9;6e5bb6ba-d100-45a3-94cb-d507f586ac57)
+
+Repository Not Found for url: https://huggingface.co/api/datasets/local/x/refs.
+Please make sure you specified the correct `repo_id` and `repo_type`.
+If you are trying to access a private or gated repo, make sure you are authenticated and your token has the required permissions.
+For more details, see https://huggingface.co/docs/huggingface_hub/authentication
+Invalid username or password.
+done 22:14
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  76%|███████▋  | 448/587 [00:00<00:00, 4460.80it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4501.29it/s]
+  clean: 0/22006
+  clean: 1600/22006
+  clean: 3200/22006
+  clean: 4800/22006
+  clean: 6400/22006
+  clean: 8000/22006
+  clean: 9600/22006
+  clean: 11200/22006
+  clean: 12800/22006
+  clean: 14400/22006
+  clean: 16000/22006
+  clean: 17600/22006
+  clean: 19200/22006
+  clean: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_clean.npy (22006, 1024)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  67%|██████▋   | 391/587 [00:00<00:00, 3852.05it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4045.54it/s]
+  clean: 0/21181
+  clean: 1600/21181
+  clean: 3200/21181
+  clean: 4800/21181
+  clean: 6400/21181
+  clean: 8000/21181
+  clean: 9600/21181
+  clean: 11200/21181
+  clean: 12800/21181
+  clean: 14400/21181
+  clean: 16000/21181
+  clean: 17600/21181
+  clean: 19200/21181
+  clean: 20800/21181
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_clip2_clean.npy (22006, 64, 1024)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]Loading weights:  92%|█████████▏| 406/439 [00:00<00:00, 4058.18it/s]Loading weights: 100%|██████████| 439/439 [00:00<00:00, 4157.91it/s]
+  clean: 0/22006
+  clean: 1600/22006
+  clean: 3200/22006
+  clean: 4800/22006
+  clean: 6400/22006
+  clean: 8000/22006
+  clean: 9600/22006
+  clean: 11200/22006
+  clean: 12800/22006
+  clean: 14400/22006
+  clean: 16000/22006
+  clean: 17600/22006
+  clean: 19200/22006
+  clean: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/dinov2_clean.npy (22006, 64, 1024)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  69%|██████▊   | 403/587 [00:00<00:00, 4029.66it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 3980.26it/s]
+  clean: 0/21181
+  clean: 1600/21181
+  clean: 3200/21181
+  clean: 4800/21181
+  clean: 6400/21181
+  clean: 8000/21181
+  clean: 9600/21181
+  clean: 11200/21181
+  clean: 12800/21181
+  clean: 14400/21181
+  clean: 16000/21181
+  clean: 17600/21181
+  clean: 19200/21181
+  clean: 20800/21181
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_clip4_clean.npy (22006, 128, 1024)
+=== idm_scratch_45ep_state_only_s0  22:26
+=== idm_scratch_45ep_now_only_s0  22:26
+=== idm_scratch_45ep_s0  22:26
+test mae 6.38 (don't-move 7.38)
+done in 29.0 min; best val mae 4.76 vs baseline 6.31
+=== idm_imagenet_45ep_s0  22:55
+test mae 4.34 (don't-move 7.38)
+done in 31.3 min; best val mae 2.98 vs baseline 6.31
+=== idm_scratch_45ep_now_only_s1  22:58
+test mae 6.99 (don't-move 7.38)
+done in 31.8 min; best val mae 5.82 vs baseline 6.31
+=== idm_scratch_45ep_state_only_s1  22:58
+test mae 4.57 (don't-move 7.38)
+done in 27.3 min; best val mae 3.20 vs baseline 6.31
+=== idm_scratch_45ep_s1  23:23
+test mae 6.35 (don't-move 7.38)
+done in 30.7 min; best val mae 4.62 vs baseline 6.31
+=== idm_imagenet_45ep_s1  23:29
+test mae 7.03 (don't-move 7.38)
+done in 31.1 min; best val mae 5.68 vs baseline 6.31
+=== idm_scratch_45ep_now_only_s2  23:30
+test mae 4.10 (don't-move 7.38)
+done in 27.3 min; best val mae 2.75 vs baseline 6.31
+=== idm_scratch_45ep_state_only_s2  23:51
+test mae 4.54 (don't-move 7.38)
+done in 30.3 min; best val mae 3.05 vs baseline 6.31
+=== idm_scratch_45ep_s2  00:00
+test mae 6.08 (don't-move 7.38)
+done in 30.4 min; best val mae 4.59 vs baseline 6.31
+=== idm_imagenet_45ep_s2  00:01
+test mae 7.34 (don't-move 7.38)
+done in 25.6 min; best val mae 5.86 vs baseline 6.31
+=== idm_scratch_10ep_s0  00:17
+test mae 4.21 (don't-move 7.38)
+done in 24.4 min; best val mae 2.76 vs baseline 6.31
+=== idm_imagenet_10ep_s0  00:25
+test mae 4.73 (don't-move 7.38)
+done in 23.9 min; best val mae 3.30 vs baseline 6.31
+=== idm_scratch_25ep_s0  00:25
+test mae 8.40 (don't-move 7.38)
+done in 19.9 min; best val mae 5.51 vs baseline 6.31
+=== idm_imagenet_25ep_s0  00:37
+test mae 5.02 (don't-move 7.38)
+done in 19.0 min; best val mae 3.52 vs baseline 6.31
+test mae 8.96 (don't-move 7.38)
+done in 19.6 min; best val mae 5.95 vs baseline 6.31
+test mae 5.63 (don't-move 7.38)
+done in 13.3 min; best val mae 4.07 vs baseline 6.31
+=== idm_vjepa2_45ep_s0  00:51
+test mae 5.13 (don't-move 7.38)
+done in 0.6 min; best val mae 4.16 vs baseline 6.31
+skip idm_vjepa2_clip_45ep_s0
+=== idm_dinov2_45ep_s0  00:52
+test mae 5.80 (don't-move 7.38)
+done in 1.7 min; best val mae 4.27 vs baseline 6.31
+=== idm_vjepa2_45ep_s1  00:54
+test mae 5.11 (don't-move 7.38)
+done in 0.6 min; best val mae 4.11 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_s1  00:55
+test mae 4.54 (don't-move 7.38)
+done in 1.2 min; best val mae 3.32 vs baseline 6.31
+=== idm_dinov2_45ep_s1  00:57
+test mae 5.82 (don't-move 7.38)
+done in 1.7 min; best val mae 4.19 vs baseline 6.31
+=== idm_vjepa2_45ep_s2  00:59
+test mae 5.57 (don't-move 7.38)
+done in 0.6 min; best val mae 4.29 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_s2  01:00
+test mae 4.45 (don't-move 7.38)
+done in 1.2 min; best val mae 3.27 vs baseline 6.31
+=== idm_dinov2_45ep_s2  01:01
+test mae 5.98 (don't-move 7.38)
+done in 1.7 min; best val mae 4.24 vs baseline 6.31
+=== idm_vjepa2_10ep_s0  01:03
+test mae 7.99 (don't-move 7.38)
+done in 0.6 min; best val mae 5.83 vs baseline 6.31
+=== idm_vjepa2_clip_10ep_s0  01:04
+test mae 7.17 (don't-move 7.38)
+done in 1.2 min; best val mae 5.52 vs baseline 6.31
+=== idm_dinov2_10ep_s0  01:06
+test mae 9.96 (don't-move 7.38)
+done in 1.7 min; best val mae 6.66 vs baseline 6.31
+=== idm_vjepa2_25ep_s0  01:07
+test mae 6.02 (don't-move 7.38)
+done in 0.6 min; best val mae 4.88 vs baseline 6.31
+=== idm_vjepa2_clip_25ep_s0  01:08
+test mae 5.32 (don't-move 7.38)
+done in 1.2 min; best val mae 4.03 vs baseline 6.31
+=== idm_dinov2_25ep_s0  01:10
+test mae 7.87 (don't-move 7.38)
+done in 1.7 min; best val mae 6.27 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_clip4_s0  01:12
+test mae 4.43 (don't-move 7.38)
+done in 1.6 min; best val mae 3.29 vs baseline 6.31
+fold 0: train 16983 samples, held-out episodes [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50]
+  step 100  L1 0.0206  8.4 it/s
+  step 200  L1 0.0207  8.7 it/s
+  step 300  L1 0.0266  8.7 it/s
+  step 400  L1 0.0233  8.7 it/s
+  step 500  L1 0.0225  8.7 it/s
+  step 600  L1 0.0192  8.7 it/s
+  step 700  L1 0.0245  8.7 it/s
+  step 800  L1 0.0247  8.7 it/s
+  step 900  L1 0.0212  8.7 it/s
+  step 1000  L1 0.0201  8.7 it/s
+  step 1100  L1 0.0204  8.7 it/s
+  step 1200  L1 0.0201  8.7 it/s
+  step 1300  L1 0.0173  8.7 it/s
+  step 1400  L1 0.0182  8.7 it/s
+  step 1500  L1 0.0218  8.7 it/s
+  step 1600  L1 0.0188  8.7 it/s
+  step 1700  L1 0.0205  8.7 it/s
+  step 1800  L1 0.0188  8.7 it/s
+  step 1900  L1 0.0200  8.7 it/s
+  step 2000  L1 0.0208  8.7 it/s
+  step 2100  L1 0.0201  8.7 it/s
+  step 2200  L1 0.0212  8.7 it/s
+  step 2300  L1 0.0201  8.7 it/s
+  step 2400  L1 0.0200  8.7 it/s
+  step 2500  L1 0.0205  8.7 it/s
+  step 2600  L1 0.0179  8.7 it/s
+  step 2700  L1 0.0167  8.7 it/s
+  step 2800  L1 0.0176  8.7 it/s
+  step 2900  L1 0.0202  8.7 it/s
+  step 3000  L1 0.0179  8.7 it/s
+  step 3100  L1 0.0183  8.7 it/s
+  step 3200  L1 0.0169  8.7 it/s
+  step 3300  L1 0.0176  8.7 it/s
+  step 3400  L1 0.0178  8.7 it/s
+  step 3500  L1 0.0170  8.7 it/s
+  step 3600  L1 0.0171  8.7 it/s
+  step 3700  L1 0.0204  8.7 it/s
+  step 3800  L1 0.0186  8.7 it/s
+  step 3900  L1 0.0166  8.7 it/s
+  step 4000  L1 0.0188  8.7 it/s
+  step 4100  L1 0.0161  8.7 it/s
+  step 4200  L1 0.0186  8.7 it/s
+  step 4300  L1 0.0158  8.7 it/s
+  step 4400  L1 0.0176  8.7 it/s
+  step 4500  L1 0.0173  8.7 it/s
+  step 4600  L1 0.0156  8.7 it/s
+  step 4700  L1 0.0154  8.7 it/s
+  step 4800  L1 0.0180  8.7 it/s
+  step 4900  L1 0.0152  8.7 it/s
+  step 5000  L1 0.0178  8.7 it/s
+  step 5100  L1 0.0162  8.7 it/s
+  step 5200  L1 0.0156  8.7 it/s
+  step 5300  L1 0.0164  8.7 it/s
+  step 5400  L1 0.0159  8.7 it/s
+  step 5500  L1 0.0158  8.7 it/s
+  step 5600  L1 0.0147  8.7 it/s
+  step 5700  L1 0.0153  8.7 it/s
+  step 5800  L1 0.0156  8.7 it/s
+  step 5900  L1 0.0174  8.7 it/s
+  step 6000  L1 0.0146  8.7 it/s
+  held-out: {'l1': 0.0178, 'l1_copy_now': 0.0232, 'psnr': 26.24, 'psnr_copy_now': 24.46}
+fold 1: train 16888 samples, held-out episodes [1, 6, 11, 16, 21, 26, 31, 36, 41, 46, 51]
+  step 100  L1 0.0251  8.2 it/s
+  step 200  L1 0.0228  8.4 it/s
+  step 300  L1 0.0246  8.5 it/s
+  step 400  L1 0.0192  8.6 it/s
+  step 500  L1 0.0225  8.6 it/s
+  step 600  L1 0.0218  8.6 it/s
+  step 700  L1 0.0273  8.7 it/s
+  step 800  L1 0.0220  8.7 it/s
+  step 900  L1 0.0225  8.7 it/s
+  step 1000  L1 0.0194  8.7 it/s
+  step 1100  L1 0.0228  8.7 it/s
+  step 1200  L1 0.0207  8.8 it/s
+  step 1300  L1 0.0227  8.8 it/s
+  step 1400  L1 0.0215  8.8 it/s
+  step 1500  L1 0.0203  8.8 it/s
+  step 1600  L1 0.0210  8.8 it/s
+  step 1700  L1 0.0198  8.8 it/s
+  step 1800  L1 0.0198  8.8 it/s
+  step 1900  L1 0.0202  8.8 it/s
+  step 2000  L1 0.0202  8.8 it/s
+  step 2100  L1 0.0192  8.8 it/s
+  step 2200  L1 0.0220  8.8 it/s
+  step 2300  L1 0.0185  8.8 it/s
+  step 2400  L1 0.0167  8.8 it/s
+  step 2500  L1 0.0194  8.8 it/s
+  step 2600  L1 0.0188  8.8 it/s
+  step 2700  L1 0.0187  8.8 it/s
+  step 2800  L1 0.0174  8.8 it/s
+  step 2900  L1 0.0183  8.8 it/s
+  step 3000  L1 0.0197  8.8 it/s
+  step 3100  L1 0.0160  8.8 it/s
+  step 3200  L1 0.0187  8.8 it/s
+  step 3300  L1 0.0187  8.8 it/s
+  step 3400  L1 0.0184  8.8 it/s
+  step 3500  L1 0.0188  8.8 it/s
+  step 3600  L1 0.0175  8.8 it/s
+  step 3700  L1 0.0181  8.8 it/s
+  step 3800  L1 0.0178  8.8 it/s
+  step 3900  L1 0.0165  8.8 it/s
+  step 4000  L1 0.0184  8.8 it/s
+  step 4100  L1 0.0177  8.8 it/s
+  step 4200  L1 0.0167  8.8 it/s
+  step 4300  L1 0.0170  8.8 it/s
+  step 4400  L1 0.0151  8.8 it/s
+  step 4500  L1 0.0165  8.8 it/s
+  step 4600  L1 0.0196  8.8 it/s
+  step 4700  L1 0.0160  8.8 it/s
+  step 4800  L1 0.0153  8.8 it/s
+  step 4900  L1 0.0162  8.8 it/s
+  step 5000  L1 0.0172  8.8 it/s
+  step 5100  L1 0.0166  8.8 it/s
+  step 5200  L1 0.0172  8.8 it/s
+  step 5300  L1 0.0158  8.8 it/s
+  step 5400  L1 0.0161  8.8 it/s
+  step 5500  L1 0.0155  8.8 it/s
+  step 5600  L1 0.0167  8.8 it/s
+  step 5700  L1 0.0180  8.8 it/s
+  step 5800  L1 0.0148  8.8 it/s
+  step 5900  L1 0.0154  8.8 it/s
+  step 6000  L1 0.0167  8.8 it/s
+  held-out: {'l1': 0.0175, 'l1_copy_now': 0.0224, 'psnr': 26.82, 'psnr_copy_now': 24.94}
+fold 2: train 16377 samples, held-out episodes [2, 7, 12, 17, 22, 27, 32, 37, 42, 47, 52]
+  step 100  L1 0.0233  8.4 it/s
+  step 200  L1 0.0237  8.7 it/s
+  step 300  L1 0.0263  8.8 it/s
+  step 400  L1 0.0211  8.8 it/s
+  step 500  L1 0.0216  8.9 it/s
+  step 600  L1 0.0216  8.9 it/s
+  step 700  L1 0.0267  8.9 it/s
+  step 800  L1 0.0222  8.9 it/s
+  step 900  L1 0.0217  8.9 it/s
+  step 1000  L1 0.0229  8.9 it/s
+  step 1100  L1 0.0198  8.9 it/s
+  step 1200  L1 0.0215  9.0 it/s
+  step 1300  L1 0.0210  9.0 it/s
+  step 1400  L1 0.0228  9.0 it/s
+  step 1500  L1 0.0217  9.0 it/s
+  step 1600  L1 0.0210  9.0 it/s
+  step 1700  L1 0.0211  9.0 it/s
+  step 1800  L1 0.0218  9.0 it/s
+  step 1900  L1 0.0213  9.0 it/s
+  step 2000  L1 0.0167  9.0 it/s
+  step 2100  L1 0.0187  9.0 it/s
+  step 2200  L1 0.0197  9.0 it/s
+  step 2300  L1 0.0185  9.0 it/s
+  step 2400  L1 0.0192  9.0 it/s
+  step 2500  L1 0.0176  9.0 it/s
+  step 2600  L1 0.0159  9.0 it/s
+  step 2700  L1 0.0188  9.0 it/s
+  step 2800  L1 0.0173  9.0 it/s
+  step 2900  L1 0.0191  9.0 it/s
+  step 3000  L1 0.0199  9.0 it/s
+  step 3100  L1 0.0177  9.0 it/s
+  step 3200  L1 0.0184  9.0 it/s
+  step 3300  L1 0.0164  9.0 it/s
+  step 3400  L1 0.0163  9.0 it/s
+  step 3500  L1 0.0171  9.0 it/s
+  step 3600  L1 0.0178  9.0 it/s
+  step 3700  L1 0.0163  9.0 it/s
+  step 3800  L1 0.0170  9.0 it/s
+  step 3900  L1 0.0185  9.0 it/s
+  step 4000  L1 0.0168  9.0 it/s
+  step 4100  L1 0.0155  9.0 it/s
+  step 4200  L1 0.0177  9.0 it/s
+  step 4300  L1 0.0196  9.0 it/s
+  step 4400  L1 0.0165  9.0 it/s
+  step 4500  L1 0.0164  9.0 it/s
+  step 4600  L1 0.0170  8.9 it/s
+  step 4700  L1 0.0158  8.9 it/s
+  step 4800  L1 0.0168  8.9 it/s
+  step 4900  L1 0.0158  8.9 it/s
+  step 5000  L1 0.0165  8.9 it/s
+  step 5100  L1 0.0159  8.9 it/s
+  step 5200  L1 0.0178  8.9 it/s
+  step 5300  L1 0.0163  8.9 it/s
+  step 5400  L1 0.0165  8.9 it/s
+  step 5500  L1 0.0159  8.9 it/s
+  step 5600  L1 0.0171  8.9 it/s
+  step 5700  L1 0.0162  8.9 it/s
+  step 5800  L1 0.0160  8.9 it/s
+  step 5900  L1 0.0163  8.9 it/s
+  step 6000  L1 0.0156  8.9 it/s
+  held-out: {'l1': 0.0175, 'l1_copy_now': 0.022, 'psnr': 26.68, 'psnr_copy_now': 24.99}
+fold 3: train 16572 samples, held-out episodes [3, 8, 13, 18, 23, 28, 33, 38, 43, 48, 53]
+  step 100  L1 0.0224  8.3 it/s
+  step 200  L1 0.0219  8.5 it/s
+  step 300  L1 0.0238  8.6 it/s
+  step 400  L1 0.0206  8.6 it/s
+  step 500  L1 0.0225  8.7 it/s
+  step 600  L1 0.0260  8.7 it/s
+  step 700  L1 0.0199  8.7 it/s
+  step 800  L1 0.0246  8.7 it/s
+  step 900  L1 0.0223  8.8 it/s
+  step 1000  L1 0.0222  8.8 it/s
+  step 1100  L1 0.0211  8.8 it/s
+  step 1200  L1 0.0234  8.8 it/s
+  step 1300  L1 0.0213  8.8 it/s
+  step 1400  L1 0.0208  8.8 it/s
+  step 1500  L1 0.0196  8.8 it/s
+  step 1600  L1 0.0238  8.8 it/s
+  step 1700  L1 0.0193  8.9 it/s
+  step 1800  L1 0.0217  8.9 it/s
+  step 1900  L1 0.0209  8.9 it/s
+  step 2000  L1 0.0210  8.9 it/s
+  step 2100  L1 0.0195  8.9 it/s
+  step 2200  L1 0.0205  8.9 it/s
+  step 2300  L1 0.0198  8.9 it/s
+  step 2400  L1 0.0202  8.9 it/s
+  step 2500  L1 0.0190  8.9 it/s
+  step 2600  L1 0.0178  8.9 it/s
+  step 2700  L1 0.0211  8.9 it/s
+  step 2800  L1 0.0197  8.9 it/s
+  step 2900  L1 0.0186  8.9 it/s
+  step 3000  L1 0.0195  8.9 it/s
+  step 3100  L1 0.0189  8.9 it/s
+  step 3200  L1 0.0198  8.9 it/s
+  step 3300  L1 0.0222  8.9 it/s
+  step 3400  L1 0.0216  8.9 it/s
+  step 3500  L1 0.0202  8.9 it/s
+  step 3600  L1 0.0194  8.9 it/s
+  step 3700  L1 0.0160  8.9 it/s
+  step 3800  L1 0.0190  8.9 it/s
+  step 3900  L1 0.0187  8.9 it/s
+  step 4000  L1 0.0161  8.9 it/s
+  step 4100  L1 0.0202  8.9 it/s
+  step 4200  L1 0.0183  8.9 it/s
+  step 4300  L1 0.0187  8.9 it/s
+  step 4400  L1 0.0185  8.9 it/s
+  step 4500  L1 0.0175  8.9 it/s
+  step 4600  L1 0.0186  8.9 it/s
+  step 4700  L1 0.0177  8.9 it/s
+  step 4800  L1 0.0180  8.9 it/s
+  step 4900  L1 0.0184  8.9 it/s
+  step 5000  L1 0.0154  8.9 it/s
+  step 5100  L1 0.0178  8.9 it/s
+  step 5200  L1 0.0171  8.9 it/s
+  step 5300  L1 0.0171  8.9 it/s
+  step 5400  L1 0.0190  8.9 it/s
+  step 5500  L1 0.0166  8.9 it/s
+  step 5600  L1 0.0182  8.9 it/s
+  step 5700  L1 0.0174  8.9 it/s
+  step 5800  L1 0.0171  8.9 it/s
+  step 5900  L1 0.0178  8.9 it/s
+  step 6000  L1 0.0168  8.9 it/s
+  held-out: {'l1': 0.0195, 'l1_copy_now': 0.0235, 'psnr': 25.98, 'psnr_copy_now': 24.46}
+fold 4: train 16804 samples, held-out episodes [4, 9, 14, 19, 24, 29, 34, 39, 44, 49, 54]
+  step 100  L1 0.0260  8.2 it/s
+  step 200  L1 0.0263  8.5 it/s
+  step 300  L1 0.0207  8.6 it/s
+  step 400  L1 0.0214  8.7 it/s
+  step 500  L1 0.0234  8.7 it/s
+  step 600  L1 0.0215  8.7 it/s
+  step 700  L1 0.0225  8.7 it/s
+  step 800  L1 0.0241  8.8 it/s
+  step 900  L1 0.0216  8.8 it/s
+  step 1000  L1 0.0230  8.8 it/s
+  step 1100  L1 0.0242  8.8 it/s
+  step 1200  L1 0.0192  8.8 it/s
+  step 1300  L1 0.0217  8.8 it/s
+  step 1400  L1 0.0200  8.8 it/s
+  step 1500  L1 0.0202  8.8 it/s
+  step 1600  L1 0.0200  8.8 it/s
+  step 1700  L1 0.0210  8.8 it/s
+  step 1800  L1 0.0185  8.8 it/s
+  step 1900  L1 0.0205  8.8 it/s
+  step 2000  L1 0.0209  8.8 it/s
+  step 2100  L1 0.0173  8.8 it/s
+  step 2200  L1 0.0210  8.8 it/s
+  step 2300  L1 0.0181  8.8 it/s
+  step 2400  L1 0.0205  8.8 it/s
+  step 2500  L1 0.0173  8.8 it/s
+  step 2600  L1 0.0174  8.8 it/s
+  step 2700  L1 0.0177  8.8 it/s
+  step 2800  L1 0.0193  8.8 it/s
+  step 2900  L1 0.0200  8.8 it/s
+  step 3000  L1 0.0190  8.8 it/s
+  step 3100  L1 0.0161  8.8 it/s
+  step 3200  L1 0.0165  8.8 it/s
+  step 3300  L1 0.0186  8.8 it/s
+  step 3400  L1 0.0179  8.8 it/s
+  step 3500  L1 0.0185  8.8 it/s
+  step 3600  L1 0.0165  8.8 it/s
+  step 3700  L1 0.0162  8.8 it/s
+  step 3800  L1 0.0189  8.8 it/s
+  step 3900  L1 0.0167  8.8 it/s
+  step 4000  L1 0.0184  8.8 it/s
+  step 4100  L1 0.0153  8.8 it/s
+  step 4200  L1 0.0155  8.8 it/s
+  step 4300  L1 0.0160  8.8 it/s
+  step 4400  L1 0.0164  8.8 it/s
+  step 4500  L1 0.0155  8.8 it/s
+  step 4600  L1 0.0166  8.8 it/s
+  step 4700  L1 0.0168  8.8 it/s
+  step 4800  L1 0.0175  8.8 it/s
+  step 4900  L1 0.0170  8.8 it/s
+  step 5000  L1 0.0152  8.8 it/s
+  step 5100  L1 0.0171  8.8 it/s
+  step 5200  L1 0.0168  8.8 it/s
+  step 5300  L1 0.0159  8.8 it/s
+  step 5400  L1 0.0163  8.8 it/s
+  step 5500  L1 0.0167  8.8 it/s
+  step 5600  L1 0.0160  8.8 it/s
+  step 5700  L1 0.0151  8.8 it/s
+  step 5800  L1 0.0163  8.8 it/s
+  step 5900  L1 0.0164  8.8 it/s
+  step 6000  L1 0.0168  8.8 it/s
+  held-out: {'l1': 0.0174, 'l1_copy_now': 0.0223, 'psnr': 26.7, 'psnr_copy_now': 24.93}
+wrote /ephemeral/so101/data/block_to_bin/cache_front_320x240_pred.npy
+wrote /ephemeral/so101/data/eval/act_10ep/cache_front_320x240_pred.npy
+wrote /ephemeral/so101/data/eval/act_25ep/cache_front_320x240_pred.npy
+wrote /ephemeral/so101/data/eval/act_50ep/cache_front_320x240_pred.npy
+wrote /ephemeral/so101/data/eval/act_50ep_aug/cache_front_320x240_pred.npy
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 433/587 [00:00<00:00, 4318.45it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4494.69it/s]
+  pred: 0/22006
+  pred: 1600/22006
+  pred: 3200/22006
+  pred: 4800/22006
+  pred: 6400/22006
+  pred: 8000/22006
+  pred: 9600/22006
+  pred: 11200/22006
+  pred: 12800/22006
+  pred: 14400/22006
+  pred: 16000/22006
+  pred: 17600/22006
+  pred: 19200/22006
+  pred: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_pred.npy (22006, 1024)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  70%|██████▉   | 409/587 [00:00<00:00, 4088.26it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4286.19it/s]
+  pred: 0/21181
+  pred: 1600/21181
+  pred: 3200/21181
+  pred: 4800/21181
+  pred: 6400/21181
+  pred: 8000/21181
+  pred: 9600/21181
+  pred: 11200/21181
+  pred: 12800/21181
+  pred: 14400/21181
+  pred: 16000/21181
+  pred: 17600/21181
+  pred: 19200/21181
+  pred: 20800/21181
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_clip2_pred.npy (22006, 64, 1024)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]Loading weights: 100%|██████████| 439/439 [00:00<00:00, 4806.38it/s]
+  pred: 0/22006
+  pred: 1600/22006
+  pred: 3200/22006
+  pred: 4800/22006
+  pred: 6400/22006
+  pred: 8000/22006
+  pred: 9600/22006
+  pred: 11200/22006
+  pred: 12800/22006
+  pred: 14400/22006
+  pred: 16000/22006
+  pred: 17600/22006
+  pred: 19200/22006
+  pred: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/dinov2_pred.npy (22006, 64, 1024)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  74%|███████▍  | 437/587 [00:00<00:00, 4366.90it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4516.73it/s]
+  synthetic0: 0/22006
+  synthetic0: 1600/22006
+  synthetic0: 3200/22006
+  synthetic0: 4800/22006
+  synthetic0: 6400/22006
+  synthetic0: 8000/22006
+  synthetic0: 9600/22006
+  synthetic0: 11200/22006
+  synthetic0: 12800/22006
+  synthetic0: 14400/22006
+  synthetic0: 16000/22006
+  synthetic0: 17600/22006
+  synthetic0: 19200/22006
+  synthetic0: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_synthetic0.npy (22006, 1024)
+  synthetic1: 0/22006
+  synthetic1: 1600/22006
+  synthetic1: 3200/22006
+  synthetic1: 4800/22006
+  synthetic1: 6400/22006
+  synthetic1: 8000/22006
+  synthetic1: 9600/22006
+  synthetic1: 11200/22006
+  synthetic1: 12800/22006
+  synthetic1: 14400/22006
+  synthetic1: 16000/22006
+  synthetic1: 17600/22006
+  synthetic1: 19200/22006
+  synthetic1: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_synthetic1.npy (22006, 1024)
+  synthetic2: 0/22006
+  synthetic2: 1600/22006
+  synthetic2: 3200/22006
+  synthetic2: 4800/22006
+  synthetic2: 6400/22006
+  synthetic2: 8000/22006
+  synthetic2: 9600/22006
+  synthetic2: 11200/22006
+  synthetic2: 12800/22006
+  synthetic2: 14400/22006
+  synthetic2: 16000/22006
+  synthetic2: 17600/22006
+  synthetic2: 19200/22006
+  synthetic2: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_synthetic2.npy (22006, 1024)
+  synthetic3: 0/22006
+  synthetic3: 1600/22006
+  synthetic3: 3200/22006
+  synthetic3: 4800/22006
+  synthetic3: 6400/22006
+  synthetic3: 8000/22006
+  synthetic3: 9600/22006
+  synthetic3: 11200/22006
+  synthetic3: 12800/22006
+  synthetic3: 14400/22006
+  synthetic3: 16000/22006
+  synthetic3: 17600/22006
+  synthetic3: 19200/22006
+  synthetic3: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_synthetic3.npy (22006, 1024)
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  66%|██████▌   | 385/587 [00:00<00:00, 3846.34it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4869.15it/s]
+  synthetic0: 0/21181
+  synthetic0: 1600/21181
+  synthetic0: 3200/21181
+  synthetic0: 4800/21181
+  synthetic0: 6400/21181
+  synthetic0: 8000/21181
+  synthetic0: 9600/21181
+  synthetic0: 11200/21181
+  synthetic0: 12800/21181
+  synthetic0: 14400/21181
+  synthetic0: 16000/21181
+  synthetic0: 17600/21181
+  synthetic0: 19200/21181
+  synthetic0: 20800/21181
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_clip2_synthetic0.npy (22006, 64, 1024)
+  synthetic1: 0/21181
+  synthetic1: 1600/21181
+  synthetic1: 3200/21181
+  synthetic1: 4800/21181
+  synthetic1: 6400/21181
+  synthetic1: 8000/21181
+  synthetic1: 9600/21181
+  synthetic1: 11200/21181
+  synthetic1: 12800/21181
+  synthetic1: 14400/21181
+  synthetic1: 16000/21181
+  synthetic1: 17600/21181
+  synthetic1: 19200/21181
+  synthetic1: 20800/21181
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_clip2_synthetic1.npy (22006, 64, 1024)
+  synthetic2: 0/21181
+  synthetic2: 1600/21181
+  synthetic2: 3200/21181
+  synthetic2: 4800/21181
+  synthetic2: 6400/21181
+  synthetic2: 8000/21181
+  synthetic2: 9600/21181
+  synthetic2: 11200/21181
+  synthetic2: 12800/21181
+  synthetic2: 14400/21181
+  synthetic2: 16000/21181
+  synthetic2: 17600/21181
+  synthetic2: 19200/21181
+  synthetic2: 20800/21181
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_clip2_synthetic2.npy (22006, 64, 1024)
+  synthetic3: 0/21181
+  synthetic3: 1600/21181
+  synthetic3: 3200/21181
+  synthetic3: 4800/21181
+  synthetic3: 6400/21181
+  synthetic3: 8000/21181
+  synthetic3: 9600/21181
+  synthetic3: 11200/21181
+  synthetic3: 12800/21181
+  synthetic3: 14400/21181
+  synthetic3: 16000/21181
+  synthetic3: 17600/21181
+  synthetic3: 19200/21181
+  synthetic3: 20800/21181
+wrote /ephemeral/so101/data/block_to_bin/features/vjepa2_clip2_synthetic3.npy (22006, 64, 1024)
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]Loading weights:  89%|████████▉ | 392/439 [00:00<00:00, 3878.92it/s]Loading weights: 100%|██████████| 439/439 [00:00<00:00, 4261.89it/s]
+  synthetic0: 0/22006
+  synthetic0: 1600/22006
+  synthetic0: 3200/22006
+  synthetic0: 4800/22006
+  synthetic0: 6400/22006
+  synthetic0: 8000/22006
+  synthetic0: 9600/22006
+  synthetic0: 11200/22006
+  synthetic0: 12800/22006
+  synthetic0: 14400/22006
+  synthetic0: 16000/22006
+  synthetic0: 17600/22006
+  synthetic0: 19200/22006
+  synthetic0: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/dinov2_synthetic0.npy (22006, 64, 1024)
+  synthetic1: 0/22006
+  synthetic1: 1600/22006
+  synthetic1: 3200/22006
+  synthetic1: 4800/22006
+  synthetic1: 6400/22006
+  synthetic1: 8000/22006
+  synthetic1: 9600/22006
+  synthetic1: 11200/22006
+  synthetic1: 12800/22006
+  synthetic1: 14400/22006
+  synthetic1: 16000/22006
+  synthetic1: 17600/22006
+  synthetic1: 19200/22006
+  synthetic1: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/dinov2_synthetic1.npy (22006, 64, 1024)
+  synthetic2: 0/22006
+  synthetic2: 1600/22006
+  synthetic2: 3200/22006
+  synthetic2: 4800/22006
+  synthetic2: 6400/22006
+  synthetic2: 8000/22006
+  synthetic2: 9600/22006
+  synthetic2: 11200/22006
+  synthetic2: 12800/22006
+  synthetic2: 14400/22006
+  synthetic2: 16000/22006
+  synthetic2: 17600/22006
+  synthetic2: 19200/22006
+  synthetic2: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/dinov2_synthetic2.npy (22006, 64, 1024)
+  synthetic3: 0/22006
+  synthetic3: 1600/22006
+  synthetic3: 3200/22006
+  synthetic3: 4800/22006
+  synthetic3: 6400/22006
+  synthetic3: 8000/22006
+  synthetic3: 9600/22006
+  synthetic3: 11200/22006
+  synthetic3: 12800/22006
+  synthetic3: 14400/22006
+  synthetic3: 16000/22006
+  synthetic3: 17600/22006
+  synthetic3: 19200/22006
+  synthetic3: 20800/22006
+wrote /ephemeral/so101/data/block_to_bin/features/dinov2_synthetic3.npy (22006, 64, 1024)
+=== idm_imagenet_45ep_synthetic_s0  02:42
+=== idm_scratch_45ep_synthetic_s0  02:42
+=== idm_scratch_45ep_predicted_s0  02:42
+test mae 4.36 (don't-move 7.38)
+done in 19.5 min; best val mae 2.89 vs baseline 6.31
+=== idm_imagenet_45ep_predicted_s0  03:02
+test mae 4.88 (don't-move 7.38)
+done in 19.5 min; best val mae 3.43 vs baseline 6.31
+=== idm_scratch_45ep_synthetic_s1  03:02
+test mae 4.80 (don't-move 7.38)
+done in 19.7 min; best val mae 3.40 vs baseline 6.31
+=== idm_imagenet_45ep_synthetic_s1  03:02
+test mae 5.00 (don't-move 7.38)
+done in 20.9 min; best val mae 3.61 vs baseline 6.31
+=== idm_scratch_45ep_predicted_s1  03:23
+test mae 4.69 (don't-move 7.38)
+done in 20.8 min; best val mae 3.28 vs baseline 6.31
+=== idm_imagenet_45ep_predicted_s1  03:23
+test mae 4.29 (don't-move 7.38)
+done in 21.5 min; best val mae 2.87 vs baseline 6.31
+=== idm_scratch_45ep_synthetic_s2  03:24
+test mae 5.02 (don't-move 7.38)
+done in 19.7 min; best val mae 3.38 vs baseline 6.31
+=== idm_imagenet_45ep_synthetic_s2  03:43
+test mae 5.13 (don't-move 7.38)
+done in 21.3 min; best val mae 3.74 vs baseline 6.31
+=== idm_scratch_45ep_predicted_s2  03:45
+test mae 4.32 (don't-move 7.38)
+done in 21.8 min; best val mae 2.89 vs baseline 6.31
+=== idm_imagenet_45ep_predicted_s2  03:46
+test mae 4.71 (don't-move 7.38)
+done in 20.4 min; best val mae 3.30 vs baseline 6.31
+test mae 4.86 (don't-move 7.38)
+done in 20.6 min; best val mae 3.46 vs baseline 6.31
+test mae 5.10 (don't-move 7.38)
+done in 20.1 min; best val mae 3.70 vs baseline 6.31
+=== idm_vjepa2_45ep_synthetic_s0  04:07
+test mae 5.20 (don't-move 7.38)
+done in 0.6 min; best val mae 4.04 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_synthetic_s0  04:08
+test mae 4.27 (don't-move 7.38)
+done in 1.2 min; best val mae 3.26 vs baseline 6.31
+=== idm_dinov2_45ep_synthetic_s0  04:09
+test mae 5.97 (don't-move 7.38)
+done in 1.7 min; best val mae 4.60 vs baseline 6.31
+=== idm_vjepa2_45ep_predicted_s0  04:11
+test mae 5.27 (don't-move 7.38)
+done in 0.6 min; best val mae 4.17 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_predicted_s0  04:12
+test mae 4.71 (don't-move 7.38)
+done in 1.2 min; best val mae 3.45 vs baseline 6.31
+=== idm_dinov2_45ep_predicted_s0  04:14
+test mae 6.75 (don't-move 7.38)
+done in 1.7 min; best val mae 5.19 vs baseline 6.31
+=== idm_vjepa2_45ep_synthetic_s1  04:16
+test mae 5.18 (don't-move 7.38)
+done in 0.6 min; best val mae 4.10 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_synthetic_s1  04:17
+test mae 4.64 (don't-move 7.38)
+done in 1.2 min; best val mae 3.43 vs baseline 6.31
+=== idm_dinov2_45ep_synthetic_s1  04:18
+test mae 6.19 (don't-move 7.38)
+done in 1.7 min; best val mae 4.60 vs baseline 6.31
+=== idm_vjepa2_45ep_predicted_s1  04:20
+test mae 5.31 (don't-move 7.38)
+done in 0.6 min; best val mae 4.26 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_predicted_s1  04:21
+test mae 4.88 (don't-move 7.38)
+done in 1.2 min; best val mae 3.52 vs baseline 6.31
+=== idm_dinov2_45ep_predicted_s1  04:23
+test mae 6.42 (don't-move 7.38)
+done in 1.7 min; best val mae 5.01 vs baseline 6.31
+=== idm_vjepa2_45ep_synthetic_s2  04:25
+test mae 5.47 (don't-move 7.38)
+done in 0.6 min; best val mae 4.27 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_synthetic_s2  04:26
+test mae 4.43 (don't-move 7.38)
+done in 1.2 min; best val mae 3.22 vs baseline 6.31
+=== idm_dinov2_45ep_synthetic_s2  04:27
+test mae 6.16 (don't-move 7.38)
+done in 1.7 min; best val mae 4.59 vs baseline 6.31
+=== idm_vjepa2_45ep_predicted_s2  04:30
+test mae 5.95 (don't-move 7.38)
+done in 0.6 min; best val mae 4.56 vs baseline 6.31
+=== idm_vjepa2_clip_45ep_predicted_s2  04:30
+test mae 4.72 (don't-move 7.38)
+done in 1.2 min; best val mae 3.47 vs baseline 6.31
+=== idm_dinov2_45ep_predicted_s2  04:32
+test mae 6.99 (don't-move 7.38)
+done in 1.7 min; best val mae 5.01 vs baseline 6.31
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/439 [00:00<?, ?it/s]Loading weights: 100%|██████████| 439/439 [00:00<00:00, 4515.03it/s]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  69%|██████▉   | 407/587 [00:00<00:00, 4059.84it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4236.31it/s]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  70%|███████   | 413/587 [00:00<00:00, 4124.32it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4609.21it/s]
+Loading weights:   0%|          | 0/587 [00:00<?, ?it/s]Loading weights:  70%|██████▉   | 408/587 [00:00<00:00, 4061.30it/s]Loading weights: 100%|██████████| 587/587 [00:00<00:00, 4499.09it/s]
+52 models on cuda: idm_dinov2_45ep_predicted_s0, idm_dinov2_45ep_predicted_s1, idm_dinov2_45ep_predicted_s2, idm_dinov2_45ep_s0, idm_dinov2_45ep_s1, idm_dinov2_45ep_s2, idm_dinov2_45ep_synthetic_s0, idm_dinov2_45ep_synthetic_s1, idm_dinov2_45ep_synthetic_s2, idm_imagenet_45ep_predicted_s0, idm_imagenet_45ep_predicted_s1, idm_imagenet_45ep_predicted_s2, idm_imagenet_45ep_s0, idm_imagenet_45ep_s1, idm_imagenet_45ep_s2, idm_imagenet_45ep_synthetic_s0, idm_imagenet_45ep_synthetic_s1, idm_imagenet_45ep_synthetic_s2, idm_scratch_45ep_now_only_s0, idm_scratch_45ep_now_only_s1, idm_scratch_45ep_now_only_s2, idm_scratch_45ep_predicted_s0, idm_scratch_45ep_predicted_s1, idm_scratch_45ep_predicted_s2, idm_scratch_45ep_s0, idm_scratch_45ep_s1, idm_scratch_45ep_s2, idm_scratch_45ep_state_only_s0, idm_scratch_45ep_state_only_s1, idm_scratch_45ep_state_only_s2, idm_scratch_45ep_synthetic_s0, idm_scratch_45ep_synthetic_s1, idm_scratch_45ep_synthetic_s2, idm_vjepa2_45ep_predicted_s0, idm_vjepa2_45ep_predicted_s1, idm_vjepa2_45ep_predicted_s2, idm_vjepa2_45ep_s0, idm_vjepa2_45ep_s1, idm_vjepa2_45ep_s2, idm_vjepa2_45ep_synthetic_s0, idm_vjepa2_45ep_synthetic_s1, idm_vjepa2_45ep_synthetic_s2, idm_vjepa2_clip_45ep_clip4_s0, idm_vjepa2_clip_45ep_predicted_s0, idm_vjepa2_clip_45ep_predicted_s1, idm_vjepa2_clip_45ep_predicted_s2, idm_vjepa2_clip_45ep_s0, idm_vjepa2_clip_45ep_s1, idm_vjepa2_clip_45ep_s2, idm_vjepa2_clip_45ep_synthetic_s0, idm_vjepa2_clip_45ep_synthetic_s1, idm_vjepa2_clip_45ep_synthetic_s2
+
+demos: 1719 samples from 5 episodes, 51 conditions
+  clean:0  mean mae 5.27  [2%, 30 min left]
+  blur:1  mean mae 6.13  [4%, 27 min left]
+  blur:2  mean mae 7.25  [6%, 26 min left]
+  blur:3  mean mae 8.88  [8%, 25 min left]
+  blur:4  mean mae 9.81  [10%, 25 min left]
+  blur:5  mean mae 10.31  [12%, 24 min left]
+  lowres:1  mean mae 5.89  [14%, 23 min left]
+  lowres:2  mean mae 6.53  [16%, 23 min left]
+  lowres:3  mean mae 7.50  [18%, 22 min left]
+  lowres:4  mean mae 8.58  [20%, 22 min left]
+  lowres:5  mean mae 9.09  [22%, 21 min left]
+  jpeg:1  mean mae 6.22  [24%, 21 min left]
+  jpeg:2  mean mae 6.78  [25%, 20 min left]
+  jpeg:3  mean mae 7.02  [27%, 19 min left]
+  jpeg:4  mean mae 7.76  [29%, 19 min left]
+  jpeg:5  mean mae 8.91  [31%, 18 min left]
+  noise:1  mean mae 6.04  [33%, 18 min left]
+  noise:2  mean mae 7.19  [35%, 17 min left]
+  noise:3  mean mae 9.03  [37%, 17 min left]
+  noise:4  mean mae 9.97  [39%, 16 min left]
+  noise:5  mean mae 10.56  [41%, 16 min left]
+  arm_smear:1  mean mae 5.88  [43%, 15 min left]
+  arm_smear:2  mean mae 6.21  [45%, 15 min left]
+  arm_smear:3  mean mae 6.40  [47%, 14 min left]
+  arm_smear:4  mean mae 6.58  [49%, 14 min left]
+  arm_smear:5  mean mae 6.71  [51%, 13 min left]
+  color:1  mean mae 5.68  [53%, 13 min left]
+  color:2  mean mae 6.64  [55%, 12 min left]
+  color:3  mean mae 7.88  [57%, 12 min left]
+  color:4  mean mae 8.70  [59%, 11 min left]
+  color:5  mean mae 9.33  [61%, 10 min left]
+  block_moved:1  mean mae 5.33  [63%, 10 min left]
+  block_moved:2  mean mae 5.38  [65%, 9 min left]
+  block_moved:3  mean mae 5.49  [67%, 9 min left]
+  block_moved:4  mean mae 5.58  [69%, 8 min left]
+  block_moved:5  mean mae 5.64  [71%, 8 min left]
+  block_missing:1  mean mae 5.28  [73%, 7 min left]
+  block_missing:2  mean mae 5.30  [75%, 7 min left]
+  block_missing:3  mean mae 5.33  [76%, 6 min left]
+  block_missing:4  mean mae 5.38  [78%, 6 min left]
+  block_missing:5  mean mae 5.44  [80%, 5 min left]
+  wrong_moment:1  mean mae 5.60  [82%, 5 min left]
+  wrong_moment:2  mean mae 6.29  [84%, 4 min left]
+  wrong_moment:3  mean mae 7.08  [86%, 4 min left]
+  wrong_moment:4  mean mae 8.04  [88%, 3 min left]
+  wrong_moment:5  mean mae 9.04  [90%, 3 min left]
+  predicted:1  mean mae 5.38  [92%, 2 min left]
+  predicted:2  mean mae 5.69  [94%, 2 min left]
+  predicted:3  mean mae 6.15  [96%, 1 min left]
+  predicted:4  mean mae 6.65  [98%, 1 min left]
+  predicted:5  mean mae 7.08  [100%, 0 min left]
+wrote /ephemeral/so101/results/idm_robustness/eval_demos.csv
+
+rollouts: 29456 samples from 69 episodes, 51 conditions
+  clean:0  mean mae 4.61  [2%, 447 min left]
+  blur:1  mean mae 5.39  [4%, 439 min left]
+  blur:2  mean mae 6.36  [6%, 430 min left]
+  blur:3  mean mae 7.68  [8%, 421 min left]
+  blur:4  mean mae 8.64  [10%, 412 min left]
+  blur:5  mean mae 9.16  [12%, 403 min left]
+  lowres:1  mean mae 5.20  [14%, 394 min left]
+  lowres:2  mean mae 5.74  [16%, 385 min left]
+  lowres:3  mean mae 6.49  [18%, 376 min left]
+  lowres:4  mean mae 7.36  [20%, 367 min left]
+  lowres:5  mean mae 7.79  [22%, 358 min left]
+  jpeg:1  mean mae 5.27  [24%, 349 min left]
+  jpeg:2  mean mae 5.69  [25%, 340 min left]
+  jpeg:3  mean mae 5.92  [27%, 331 min left]
+  jpeg:4  mean mae 6.52  [29%, 322 min left]
+  jpeg:5  mean mae 7.45  [31%, 313 min left]
+  noise:1  mean mae 5.15  [33%, 304 min left]
+  noise:2  mean mae 5.98  [35%, 295 min left]
+  noise:3  mean mae 7.44  [37%, 286 min left]
+  noise:4  mean mae 8.22  [39%, 277 min left]
+  noise:5  mean mae 8.72  [41%, 268 min left]
+  arm_smear:1  mean mae 5.34  [43%, 259 min left]
+  arm_smear:2  mean mae 5.75  [45%, 250 min left]
+  arm_smear:3  mean mae 5.93  [47%, 241 min left]
+  arm_smear:4  mean mae 6.11  [49%, 232 min left]
+  arm_smear:5  mean mae 6.23  [51%, 223 min left]
+  color:1  mean mae 4.87  [53%, 214 min left]
+  color:2  mean mae 5.54  [55%, 205 min left]
+  color:3  mean mae 6.51  [57%, 196 min left]
+  color:4  mean mae 7.13  [59%, 187 min left]
+  color:5  mean mae 7.67  [61%, 178 min left]
+  block_moved:1  mean mae 4.62  [63%, 169 min left]
+  block_moved:2  mean mae 4.64  [65%, 160 min left]
+  block_moved:3  mean mae 4.67  [67%, 151 min left]
+  block_moved:4  mean mae 4.69  [69%, 143 min left]
+  block_moved:5  mean mae 4.71  [71%, 134 min left]
+  block_missing:1  mean mae 4.62  [73%, 125 min left]
+  block_missing:2  mean mae 4.63  [75%, 116 min left]
+  block_missing:3  mean mae 4.64  [76%, 107 min left]
+  block_missing:4  mean mae 4.66  [78%, 98 min left]
+  block_missing:5  mean mae 4.70  [80%, 89 min left]
+  wrong_moment:1  mean mae 4.84  [82%, 80 min left]
+  wrong_moment:2  mean mae 5.42  [84%, 71 min left]
+  wrong_moment:3  mean mae 6.10  [86%, 62 min left]
+  wrong_moment:4  mean mae 6.77  [88%, 53 min left]
+  wrong_moment:5  mean mae 7.36  [90%, 45 min left]
+  predicted:1  mean mae 4.74  [92%, 36 min left]
+  predicted:2  mean mae 5.06  [94%, 27 min left]
+  predicted:3  mean mae 5.52  [96%, 18 min left]
+  predicted:4  mean mae 6.06  [98%, 9 min left]
+  predicted:5  mean mae 6.54  [100%, 0 min left]
+wrote /ephemeral/so101/results/idm_robustness/eval_rollouts.csv
+done 12:36
